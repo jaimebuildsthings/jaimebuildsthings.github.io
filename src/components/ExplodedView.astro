@@ -1,86 +1,282 @@
 ---
-// FIG. 1 — exploded view of a typical build: five stacked plates with an iterate loop.
-const plates = [
-  { cy: 90, label: '01 · IDEA' },
-  { cy: 225, label: '02 · EXPERIMENT' },
-  { cy: 360, label: '03 · CODE' },
-  { cy: 495, label: '04 · TEST' },
-  { cy: 630, label: '05 · SHIP', accent: true },
+// FIG. 1 — exploded view of one of the builds. Every figure is rendered, and the inline script
+// below shows one of them at random on each page load. Without JavaScript the first one shows.
+type Pt = [number, number];
+const pts = (arr: Pt[]) => arr.map((p) => p.map((n) => Math.round(n * 10) / 10).join(',')).join(' ');
+
+interface Face {
+  cls: 'side-l' | 'side-r' | 'top' | 'cavity' | 'floor';
+  points: string;
+  // drawn inside the solid's opening only
+  clipped?: boolean;
+}
+interface Solid {
+  faces: Face[];
+  right: Pt;
+  clip?: { id: string; points: string };
+}
+interface Cavity {
+  id: string;
+  outline: Pt[];
+  depth: number;
+}
+
+// Isometric prism. `outline` is the top face in floor coordinates (a runs down-right, b runs
+// up-right), (ox, oy) is where the floor origin lands on screen and t is the thickness.
+// Returns the faces that are visible, far ones first, and the right-most vertex of the top face.
+// With a cavity the top face is open: the far inner walls and the floor show through the opening.
+const prism = (ox: number, oy: number, outline: Pt[], t: number, cavity?: Cavity): Solid => {
+  const project = ([a, b]: Pt): Pt => [ox + a + b, oy + (a - b) / 2];
+  const lower = (d: number) => (p: Pt): Pt => [p[0], p[1] + d];
+  // outward normal of each edge on the floor, whichever way the outline is wound
+  const edges = (poly: Pt[]) => {
+    const area = poly.reduce((sum, [a, b], i) => {
+      const [a2, b2] = poly[(i + 1) % poly.length];
+      return sum + a * b2 - a2 * b;
+    }, 0);
+    return poly.map((p, i) => {
+      const q = poly[(i + 1) % poly.length];
+      const da = q[0] - p[0];
+      const db = q[1] - p[1];
+      const [na, nb] = area > 0 ? [db, -da] : [-db, da];
+      return { p0: project(p), p1: project(q), na, nb };
+    });
+  };
+  const down = lower(t);
+  const sides = edges(outline)
+    .filter(({ na, nb }) => na - nb > 0) // the rest face away from the viewer
+    .map(({ p0, p1, na, nb }) => ({
+      cls: (na + nb < 0 ? 'side-l' : 'side-r') as Face['cls'],
+      points: pts([p0, p1, down(p1), down(p0)]),
+      depth: (p0[1] + p1[1]) / 2,
+    }))
+    .sort((x, y) => x.depth - y.depth);
+  const top = outline.map(project);
+  const faces: Face[] = [...sides.map(({ cls, points }) => ({ cls, points })), { cls: 'top', points: pts(top) }];
+  const right = top.reduce((best, p) => (p[0] > best[0] ? p : best));
+  if (!cavity) return { faces, right };
+
+  const sink = lower(cavity.depth);
+  const opening = pts(cavity.outline.map(project));
+  faces.push({ cls: 'cavity', points: opening });
+  faces.push({ cls: 'floor', points: pts(cavity.outline.map(project).map(sink)), clipped: true });
+  edges(cavity.outline)
+    .filter(({ na, nb }) => na - nb < 0) // far walls, seen from inside
+    .forEach(({ p0, p1, na, nb }) =>
+      faces.push({
+        cls: na + nb > 0 ? 'side-l' : 'side-r',
+        points: pts([p0, p1, sink(p1), sink(p0)]),
+        clipped: true,
+      }),
+    );
+  return { faces, right, clip: { id: cavity.id, points: opening } };
+};
+
+// Box centred on screen at (cx, cy) with half-extents u and v.
+const box = (cx: number, cy: number, u: number, v: number, t: number) =>
+  prism(cx, cy, [[-u, -v], [u, -v], [u, v], [-u, v]], t);
+
+interface Part {
+  label: string;
+  cy: number;
+  // painted in order, so far solids come first
+  solids: Solid[];
+  // which solid's right-hand vertex the callout leader starts from
+  node?: number;
+  accent?: boolean;
+  // drawn on the top face
+  holes?: { at: Pt[]; rx: number };
+  marks?: string;
+  // drawn inside the first solid's opening
+  innerMarks?: string;
+}
+interface Figure {
+  id: string;
+  title: string;
+  caption: string;
+  axis?: { x: number; y1: number; y2: number };
+  assembly: string;
+  parts: Part[];
+}
+
+// pit-pyro lies on its side with the top of the head toward the viewer: the head runs up-right,
+// the grip runs up-left from its rear, and the front face (sensor end) is at the lower left.
+const PYRO_X = 230;
+const PYRO_T = 22;
+const PYRO_DEPTH = 15;
+const PYRO_CASE: Pt[] = [[50, -52], [50, 52], [14, 52], [-70, 56], [-70, 18], [14, 4], [14, -52]];
+// inner edge of the case wall
+const PYRO_WALL: Pt[] = [[45, -47], [45, 47], [14, 47], [-65, 50.8], [-65, 22.2], [9, 9.8], [9, -47]];
+const PYRO_POSTS: Pt[] = [[39, -22], [39, 30], [21, -36], [6, 38], [-58, 42]];
+const pyroAt = (oy: number) => ([a, b]: Pt): Pt => [PYRO_X + a + b, oy + (a - b) / 2];
+const pyroPosts = (oy: number) => ({ at: PYRO_POSTS.map(pyroAt(oy)), rx: 4.2 });
+// the screw posts, standing on the floor of the open half
+const pyroPostBodies = (oy: number) =>
+  PYRO_POSTS.map(pyroAt(oy))
+    .map(([x, y]) => `M${x - 4.2} ${y} v${PYRO_DEPTH} a4.2 2.1 0 0 0 8.4 0 v${-PYRO_DEPTH}`)
+    .join(' ');
+const pyroBox = (oy: number, a0: number, a1: number, b0: number, b1: number, t: number) =>
+  prism(PYRO_X, oy, [[a0, b0], [a1, b0], [a1, b1], [a0, b1]], t);
+// display area on the screen's face, which stands on edge along the top of the head
+const pyroDisplay = (oy: number) => {
+  const at = (b: number, z: number): Pt => [PYRO_X + 49 + b, oy + (49 - b) / 2 + z];
+  return `M${pts([at(-10, 4), at(10, 4), at(10, 20), at(-10, 20)]).replaceAll(' ', ' L')} Z`;
+};
+
+const source: Figure[] = [
+  {
+    id: 'corner-scales',
+    title: 'Exploded view of a corner-scales pad: top plate, four load cells, base plate and electronics box',
+    caption: 'Exploded view, corner-scales pad',
+    axis: { x: 280, y1: 16, y2: 412 },
+    assembly: 'M208 116 V206 M208 233 V337 M352 116 V206 M352 233 V337 M224 374 V455',
+    parts: [
+      {
+        label: '01 · TOP PLATE',
+        cy: 90,
+        solids: [box(280, 90, 50, 50, 12)],
+        marks: 'M268 84 L292 96 M292 84 L268 96', // centre mark
+      },
+      {
+        label: '02 · LOAD CELLS ×4',
+        cy: 215,
+        // back, left, right, front
+        solids: ([[280, 179], [208, 215], [352, 215], [280, 251]] as Pt[]).map(([x, y]) => box(x, y, 16, 7, 10)),
+        node: 2,
+        accent: true,
+      },
+      {
+        label: '03 · BASE PLATE',
+        cy: 340,
+        solids: [box(280, 340, 50, 50, 12)],
+        // one mounting hole under each load cell
+        holes: { at: [[280, 304], [208, 340], [352, 340], [280, 376]], rx: 7 },
+      },
+      { label: '04 · ELECTRONICS BOX', cy: 475, solids: [box(230, 475, 22, 16, 26)] },
+    ],
+  },
+  {
+    id: 'pit-pyro',
+    title:
+      'Exploded view of the pit-pyro tire pyrometer: two hollow case halves with the IR sensor, laser, screen, ESP32 board and battery between them',
+    caption: 'Exploded view, pit-pyro',
+    // down the front corner of the case
+    assembly: 'M192 128 V488',
+    parts: [
+      {
+        label: '01 · CASE HALF',
+        cy: 72,
+        solids: [prism(PYRO_X, 72, PYRO_CASE, PYRO_T)],
+        holes: pyroPosts(72),
+      },
+      {
+        label: '02 · IR SENSOR + LASER',
+        cy: 150,
+        // sensor, then laser
+        solids: [pyroBox(150, 20, 36, -50, -34, 14), pyroBox(150, 41, 48, -50, -26, 7)],
+        node: 1,
+        accent: true,
+      },
+      {
+        label: '03 · SCREEN',
+        cy: 205,
+        solids: [pyroBox(205, 46, 49, -14, 14, 24)],
+        marks: pyroDisplay(205),
+      },
+      // the board sits on top of the battery in the grip
+      { label: '04 · ESP32 BOARD', cy: 300, solids: [pyroBox(300, -46, -6, 26, 42, 4)] },
+      { label: '05 · BATTERY', cy: 370, solids: [pyroBox(370, -52, 0, 22, 44, 8)] },
+      {
+        label: '06 · CASE + INSERTS',
+        cy: 455,
+        solids: [
+          prism(PYRO_X, 455, PYRO_CASE, PYRO_T, { id: 'fig1-pyro-open', outline: PYRO_WALL, depth: PYRO_DEPTH }),
+        ],
+        holes: pyroPosts(455),
+        innerMarks: pyroPostBodies(455),
+      },
+    ],
+  },
 ];
-const pts = (arr: number[][]) => arr.map((p) => p.join(',')).join(' ');
-// Offset that collapses each plate into a stack around the middle one, for the load animation.
-const stackDy = (cy: number, i: number) => 360 + (i - 2) * 14 - cy;
+
+const figures = source.map((f) => ({
+  ...f,
+  parts: f.parts.map((p, i, all) => ({
+    ...p,
+    i,
+    // Offset that collapses each part into the assembled stack, for the load animation.
+    dy: 283 + (i - (all.length - 1) / 2) * 14 - p.cy,
+    at: p.solids[p.node ?? 0].right,
+  })),
+}));
 ---
 
-<figure class="exploded">
-  <svg viewBox="0 0 560 720" fill="none" role="img" aria-labelledby="fig1-title">
-    <title id="fig1-title">Exploded view of a build: idea, experiment, code, test, ship, then iterate back to idea</title>
-    <line class="axis" x1="280" y1="16" x2="280" y2="704"></line>
-    <path class="assembly" d="M180 102 V225 M380 102 V225 M180 237 V360 M380 237 V360 M180 372 V495 M380 372 V495 M180 507 V630 M380 507 V630"></path>
+<div class="figures">
+  {
+    figures.map((f, n) => (
+      <figure class="exploded" hidden={n > 0}>
+        <svg viewBox="96 0 464 536" fill="none" role="img" aria-labelledby={`fig1-${f.id}`}>
+          <title id={`fig1-${f.id}`}>{f.title}</title>
+          {f.axis && <line class="axis" x1={f.axis.x} y1={f.axis.y1} x2={f.axis.x} y2={f.axis.y2} />}
+          <path class="assembly" d={f.assembly} />
 
-    {
-      plates.map(({ cy, accent }, i) => (
-        <g class={accent ? 'plate is-accent' : 'plate'} style={`--i:${i};--dy:${stackDy(cy, i)}px`}>
-          <polygon pathLength="1" class="side-l" points={pts([[180, cy], [280, cy + 50], [280, cy + 62], [180, cy + 12]])} />
-          <polygon pathLength="1" class="side-r" points={pts([[280, cy + 50], [380, cy], [380, cy + 12], [280, cy + 62]])} />
-          <polygon pathLength="1" class="top" points={pts([[280, cy - 50], [380, cy], [280, cy + 50], [180, cy]])} />
-          <g class="glyph">
-            {i === 0 && (
-              <>
-                <ellipse cx="280" cy="90" rx="30" ry="15" />
-                <ellipse class="fill" cx="280" cy="90" rx="10" ry="5" />
-              </>
-            )}
-            {i === 1 && (
-              <>
-                <polyline class="dashed" points="240,229 260,217 282,231 306,215" />
-                <circle class="fill" cx="240" cy="229" r="3.5" />
-                <circle class="fill" cx="260" cy="217" r="3.5" />
-                <circle class="fill" cx="282" cy="231" r="3.5" />
-                <circle class="fill" cx="306" cy="215" r="3.5" />
-              </>
-            )}
-            {i === 2 && <path class="thick" d="M236 354 L268 370 M254 344 L306 370 M272 336 L310 355 M244 368 L266 379" />}
-            {i === 3 && (
-              <>
-                <ellipse cx="280" cy="495" rx="28" ry="14" />
-                <ellipse cx="280" cy="495" rx="12" ry="6" />
-                <path d="M240 495 H252 M308 495 H320 M280 475 V481 M280 509 V515" />
-              </>
-            )}
-            {i === 4 && <polyline class="check" points="252,628 272,639 314,615" />}
-          </g>
-        </g>
-      ))
-    }
+          {
+            // Painted bottom part first, so the upper parts cover the lower ones while they are stacked.
+            [...f.parts].reverse().map((p) => (
+              <g class={p.accent ? 'plate is-accent' : 'plate'} style={`--i:${p.i};--dy:${p.dy}px`}>
+                {p.solids.map((s) => (
+                  <>
+                    {s.clip && (
+                      <clipPath id={s.clip.id}>
+                        <polygon points={s.clip.points} />
+                      </clipPath>
+                    )}
+                    {s.faces.map((face) => (
+                      <polygon
+                        pathLength="1"
+                        class={face.cls}
+                        points={face.points}
+                        clip-path={face.clipped ? `url(#${s.clip!.id})` : undefined}
+                      />
+                    ))}
+                  </>
+                ))}
+                <g class="glyph">
+                  {p.marks && <path d={p.marks} />}
+                  {p.innerMarks && <path d={p.innerMarks} clip-path={`url(#${p.solids[0].clip!.id})`} />}
+                  {p.holes?.at.map(([x, y]) => <ellipse cx={x} cy={y} rx={p.holes!.rx} ry={p.holes!.rx / 2} />)}
+                </g>
+              </g>
+            ))
+          }
 
+          {
+            f.parts.map(({ at, label, i }) => (
+              <g class="callout-group" style={`--i:${i}`}>
+                <polyline pathLength="1" class="leader" points={pts([at, [at[0] + 40, at[1] - 28], [552, at[1] - 28]])} />
+                <circle class="node" cx={at[0]} cy={at[1]} r="3" />
+                <text class="callout" x="552" y={at[1] - 36} text-anchor="end" letter-spacing="1.5">
+                  {label}
+                </text>
+              </g>
+            ))
+          }
+        </svg>
+        <figcaption class="label">Fig. 1 — {f.caption}</figcaption>
+      </figure>
+    ))
+  }
+</div>
 
-    <!-- iterate loop -->
-    <path class="loop" d="M172 642 C 40 642, 40 90, 170 90"></path>
-    <polyline class="loop-head" points="158,83 170,90 158,97"></polyline>
-    <text class="callout loop-label" x="96" y="366" text-anchor="middle" letter-spacing="3" transform="rotate(-90 96 366)">ITERATE</text>
-
-    <!-- callouts -->
-    {
-      plates.map(({ cy, label }, i) => (
-        <g class="callout-group" style={`--i:${i}`}>
-          <polyline pathLength="1" class="leader" points={pts([[380, cy], [420, cy - 28], [552, cy - 28]])} />
-          <circle class="node" cx="380" cy={cy} r="3" />
-          <text class="callout" x="552" y={cy - 36} text-anchor="end" letter-spacing="1.5">
-            {label}
-          </text>
-        </g>
-      ))
-    }
-  </svg>
-  <figcaption class="label">Fig. 1 — Exploded view, typical build</figcaption>
-</figure>
-
-<!-- Inline so it runs before first paint: if less than half the figure is on screen (phones),
-     hold the drafting animation on its first frame until half of it scrolls into view. -->
+<!-- Inline so it runs before first paint. Picks which figure to show. Then, if less than half of
+     it is on screen (phones), holds the drafting animation on its first frame until half of it
+     scrolls into view. -->
 <script is:inline>
   (function () {
-    var fig = document.currentScript.previousElementSibling;
+    var figs = document.currentScript.previousElementSibling.children;
+    var pick = Math.floor(Math.random() * figs.length);
+    for (var i = 0; i < figs.length; i++) figs[i].hidden = i !== pick;
+    var fig = figs[pick];
     var r = fig.getBoundingClientRect();
     if (!('IntersectionObserver' in window) || window.innerHeight - r.top >= r.height / 2) return;
     fig.classList.add('armed');
@@ -103,6 +299,9 @@ const stackDy = (cy: number, i: number) => 360 + (i - 2) * 14 - cy;
     flex-direction: column;
     align-items: center;
     gap: 8px;
+  }
+  .exploded[hidden] {
+    display: none;
   }
   svg {
     width: 100%;
@@ -131,8 +330,12 @@ const stackDy = (cy: number, i: number) => 360 + (i - 2) * 14 - cy;
   .plate .side-r {
     fill: rgba(var(--line), 0.22);
   }
-  .plate .top {
+  .plate .top,
+  .plate .floor {
     fill: var(--plate);
+  }
+  .plate .cavity {
+    fill: var(--ground);
   }
   .plate.is-accent polygon {
     stroke: var(--accent);
@@ -145,32 +348,6 @@ const stackDy = (cy: number, i: number) => 360 + (i - 2) * 14 - cy;
     stroke-width: 1.5;
     stroke-linecap: round;
   }
-  .glyph .fill {
-    fill: var(--ink);
-    stroke: none;
-  }
-  .glyph .dashed {
-    stroke-dasharray: 3 3;
-  }
-  .glyph .thick {
-    stroke-width: 2;
-  }
-  .glyph .check {
-    stroke: var(--accent);
-    stroke-width: 3;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .loop {
-    stroke: var(--accent);
-    stroke-width: 1.5;
-    stroke-dasharray: 6 5;
-  }
-  .loop-head {
-    stroke: var(--accent);
-    stroke-width: 1.5;
-    stroke-linejoin: round;
-  }
   .leader {
     stroke: var(--ink);
   }
@@ -182,7 +359,7 @@ const stackDy = (cy: number, i: number) => 360 + (i - 2) * 14 - cy;
     font-family: var(--mono);
     font-size: 13px;
   }
-  /* Drafting load: outlines draw in on a stacked assembly, the stack explodes, then leaders draw. */
+  /* Drafting load: outlines draw in on the assembled part, the part explodes, then leaders draw. */
   @media (prefers-reduced-motion: no-preference) {
     .plate polygon {
       stroke-dasharray: 1;
@@ -212,12 +389,6 @@ const stackDy = (cy: number, i: number) => 360 + (i - 2) * 14 - cy;
       animation: fade 0.3s ease both;
       animation-delay: calc(1900ms + var(--i) * 80ms);
     }
-    .loop,
-    .loop-head,
-    .loop-label {
-      animation: fade 0.5s ease both;
-      animation-delay: 2350ms;
-    }
   }
   .armed:not(.play) .plate,
   .armed:not(.play) .plate polygon,
@@ -226,9 +397,7 @@ const stackDy = (cy: number, i: number) => 360 + (i - 2) * 14 - cy;
   .armed:not(.play) .assembly,
   .armed:not(.play) .leader,
   .armed:not(.play) .node,
-  .armed:not(.play) .callout,
-  .armed:not(.play) .loop,
-  .armed:not(.play) .loop-head {
+  .armed:not(.play) .callout {
     animation-play-state: paused;
   }
   @keyframes draw {
@@ -274,10 +443,6 @@ const stackDy = (cy: number, i: number) => 360 + (i - 2) * 14 - cy;
     .glyph * {
       stroke-width: 2;
     }
-    .glyph .thick {
-      stroke-width: 3;
-    }
-    .loop,
     .leader {
       stroke-width: 2;
     }

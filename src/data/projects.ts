@@ -1,11 +1,13 @@
 // Featured builds on the homepage.
-// `notes`, `source` and `live` are optional; a link only renders when it is set.
+// `tag`, `notes`, `source` and `live` are optional; a link only renders when it is set.
+// `tag` is the post tag for the build: the card links to that tag's page and shows its entry count.
 export interface Project {
   name: string;
   status: string;
   summary: string;
   tags: string[];
-  notes?: string; // e.g. '/log/my-build-writeup/'
+  tag?: string; // e.g. 'pit-pyro'
+  notes?: string; // e.g. '/log/my-build-writeup/' (used instead of the tag page when set)
   source?: string; // e.g. 'https://github.com/jaimebuildsthings/repo'
   live?: string; // e.g. 'https://example.com'
   image?: string; // e.g. '/images/project.png' (put the file in /public/images)
@@ -29,6 +31,7 @@ export const projects: Project[] = [
     summary:
       'DIY wireless corner-weight scales. Four pads with load cells and an ESP32-S3 each, talking over ESP-NOW.',
     tags: ['Rust', 'Embassy', 'ESP32-S3', 'ESP-NOW', 'OpenSCAD'],
+    tag: 'corner-scales',
     source: 'https://github.com/jaimebuildsthings/corner-scales',
     image: '/images/corner-scales.webp',
     imageAlt: 'Exploded render of a full-size pad: top plate, load cells, base plate and electronics box',
@@ -39,6 +42,7 @@ export const projects: Project[] = [
     summary:
       'DIY handheld tire pyrometer. A thermal camera reads the outer, middle and inner tread temps in one trigger pull and saves every reading on the device.',
     tags: ['OpenSCAD', 'ESP32-S3', 'MLX90640', 'Rust'],
+    tag: 'pit-pyro',
     source: 'https://github.com/jaimebuildsthings/pit-pyro',
     image: '/images/pit-pyro.webp',
     imageAlt: 'Cutaway render of the pistol-grip enclosure with the camera, screen, board and battery in place',

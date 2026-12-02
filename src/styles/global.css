@@ -119,6 +119,31 @@ a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+/* hover and press feedback */
+a,
+.log-title {
+  transition: color 150ms ease;
+}
+.btn {
+  transition:
+    color 150ms ease,
+    border-color 150ms ease,
+    filter 150ms ease,
+    transform 100ms ease-out;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  a,
+  .log-title,
+  .btn {
+    transition: none;
+  }
+  .btn:active {
+    transform: none;
+  }
+}
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
