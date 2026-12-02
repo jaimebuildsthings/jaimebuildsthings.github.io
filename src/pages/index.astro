@@ -5,10 +5,18 @@ import LogTable from '../components/LogTable.astro';
 import Dim from '../components/Dim.astro';
 import { SITE } from '../site.config';
 import { projects } from '../data/projects';
-import { getPosts } from '../lib/posts';
+import { getPosts, isoDate, tagHref } from '../lib/posts';
 
 const posts = await getPosts();
 const latest = posts.slice(0, 4);
+const newest = posts[0];
+
+// Each build card links to its log: the tag page with its entry count, or `notes` when set.
+const cards = projects.map((p) => {
+  const count = p.tag ? posts.filter((post) => post.data.tags.includes(p.tag!)).length : 0;
+  const log = p.notes ?? (count > 0 ? tagHref(p.tag!) : undefined);
+  return { ...p, log, count, href: log ?? p.live ?? p.source };
+});
 
 // Spec sheet rows
 const spec = [
@@ -29,6 +37,16 @@ const spec = [
       <div class="dim"><span>Dwg. no. JBT-001 · Full-stack engineer</span></div>
       <h1 id="hero-title">Jaime<br />builds<br /><span class="accent">things.</span></h1>
       <p class="lede">Full-stack engineer with a frontend focus, mostly TypeScript and React. Outside of work I build open hardware and tools for grassroots motorsport.</p>
+      {
+        newest && (
+          <a class="latest" href={`/log/${newest.id}/`}>
+            <span class="label">
+              Latest entry · Rev {newest.rev} · <time datetime={newest.data.date.toISOString()}>{isoDate(newest.data.date)}</time>
+            </span>
+            <span class="latest-title">{newest.data.title} →</span>
+          </a>
+        )
+      }
       <div class="cta">
         <a href="#work" class="btn btn-primary">Projects →</a>
         <a href="#contact" class="btn">Contact</a>
@@ -52,7 +70,7 @@ const spec = [
     </div>
     <div class="cards">
       {
-        projects.map((p, i) => (
+        cards.map((p, i) => (
           <article class="card">
             <div class="card-strip label">
               <span>PRJ-{String(i + 1).padStart(3, '0')}</span>
@@ -71,18 +89,18 @@ const spec = [
               </div>
             )}
             <div class="card-body">
-              <h3>{p.name}</h3>
+              <h3>{p.href ? <a href={p.href}>{p.name}</a> : p.name}</h3>
               <p>{p.summary}</p>
               <ul class="tags" aria-label="Stack">
                 {p.tags.map((t) => (
                   <li>{t}</li>
                 ))}
               </ul>
-              {(p.notes || p.source || p.live) && (
+              {(p.log || p.source || p.live) && (
                 <div class="card-links">
-                  {p.notes && (
-                    <a href={p.notes} class="accent">
-                      Build notes →
+                  {p.log && (
+                    <a href={p.log} class="accent">
+                      Build log{p.count > 0 && ` · ${p.count} ${p.count === 1 ? 'entry' : 'entries'}`} →
                     </a>
                   )}
                   {p.live && <a href={p.live}>Visit site ↗</a>}
@@ -96,10 +114,27 @@ const spec = [
     </div>
   </section>
 
+  <!-- Revision log -->
+  <section id="log" class="section" aria-labelledby="log-title">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Section 02</div>
+        <Dim value={`${posts.length} ${posts.length === 1 ? 'entry' : 'entries'}`}>
+          <h2 id="log-title" class="section-title">Revision log</h2>
+        </Dim>
+      </div>
+      <div class="head-links">
+        <a href="/rss.xml" class="text-link">RSS ↗</a>
+        <a href="/log/" class="text-link">Full log →</a>
+      </div>
+    </div>
+    <LogTable posts={latest} showDescription />
+  </section>
+
   <!-- Spec sheet -->
   <section id="spec" class="section spec" aria-labelledby="spec-title">
     <div class="spec-copy">
-      <div class="eyebrow">Section 02</div>
+      <div class="eyebrow">Section 03</div>
       <Dim value={`${spec.length} rows`}>
         <h2 id="spec-title" class="section-title">Spec sheet</h2>
       </Dim>
@@ -118,20 +153,6 @@ const spec = [
         }
       </tbody>
     </table>
-  </section>
-
-  <!-- Revision log -->
-  <section id="log" class="section" aria-labelledby="log-title">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">Section 03</div>
-        <Dim value={`${posts.length} ${posts.length === 1 ? 'entry' : 'entries'}`}>
-          <h2 id="log-title" class="section-title">Revision log</h2>
-        </Dim>
-      </div>
-      <a href="/log/" class="text-link">Full log →</a>
-    </div>
-    <LogTable posts={latest} />
   </section>
 
   <!-- Contact -->
@@ -180,6 +201,27 @@ const spec = [
     font-size: clamp(18px, 1.6vw, 21px);
     line-height: 1.5;
   }
+  .latest {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 600px;
+    padding: 14px 0;
+    border-top: 1px solid rgba(var(--line), var(--l-soft));
+    border-bottom: 1px solid rgba(var(--line), var(--l-soft));
+  }
+  .latest-title {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.3;
+    transition: color 150ms ease;
+  }
+  .latest:hover {
+    text-decoration: none;
+  }
+  .latest:hover .latest-title {
+    color: var(--accent);
+  }
   .cta {
     display: flex;
     flex-wrap: wrap;
@@ -193,6 +235,10 @@ const spec = [
     justify-content: space-between;
     gap: 24px;
     margin-bottom: 48px;
+  }
+  .head-links {
+    display: flex;
+    gap: 32px;
   }
 
   /* project cards */
@@ -281,11 +327,11 @@ const spec = [
   @media (hover: hover) {
     .card-media img {
       filter: grayscale(1) contrast(1.1);
-      transition: filter 0.45s ease;
+      transition: filter 0.25s ease;
     }
     .tint {
       opacity: 1;
-      transition: opacity 0.45s ease;
+      transition: opacity 0.25s ease;
     }
     .reg {
       transition:
@@ -309,7 +355,8 @@ const spec = [
   @media (prefers-reduced-motion: reduce) {
     .card-media img,
     .tint,
-    .reg {
+    .reg,
+    .latest-title {
       transition: none;
     }
   }
@@ -330,6 +377,11 @@ const spec = [
     font-size: 36px;
     line-height: 1;
     text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+  .card-body h3 a:hover {
+    color: var(--accent);
+    text-decoration: none;
   }
   .card-body p {
     margin: 0;
@@ -352,7 +404,8 @@ const spec = [
   }
   .card-links {
     display: flex;
-    gap: 24px;
+    flex-wrap: wrap;
+    gap: 0 24px;
     margin-top: auto;
     padding-top: 4px;
     font-family: var(--mono);
