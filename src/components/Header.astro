@@ -53,6 +53,19 @@ const isCurrent = (href: string) => href === '/log/' && path.startsWith('/log');
   document.querySelectorAll<HTMLAnchorElement>('.menu-panel a').forEach((a) =>
     a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')),
   );
+
+  // Escape closes it and returns focus to the button. A click or tap outside closes it too.
+  const menu = document.querySelector<HTMLDetailsElement>('.menu');
+  if (menu) {
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    });
+    document.addEventListener('click', (e) => {
+      if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+    });
+  }
 </script>
 
 <style>
@@ -70,6 +83,7 @@ const isCurrent = (href: string) => href === '/log/' && path.startsWith('/log');
     display: flex;
     align-items: center;
     gap: 14px;
+    min-height: 44px;
     font-family: var(--mono);
     font-size: 15px;
     font-weight: 500;

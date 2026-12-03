@@ -362,6 +362,7 @@ svg {
   font-size: 16px;
   font-weight: 400;
   color: var(--soft);
+  text-wrap: pretty;
 }
 .log-head .log-read {
   font-size: 12px;

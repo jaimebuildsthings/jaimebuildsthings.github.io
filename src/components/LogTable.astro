@@ -18,7 +18,10 @@ const { posts, showDescription = false } = Astro.props;
     ) : (
       posts.map((post) => (
         <a class="log-row" href={`/log/${post.id}/`}>
-          <span class="log-rev">{post.rev}</span>
+          <span class="log-rev">
+            <span class="visually-hidden">Revision </span>
+            {post.rev}
+          </span>
           <time class="log-date" datetime={post.data.date.toISOString()}>
             {isoDate(post.data.date)}
           </time>
@@ -27,7 +30,9 @@ const { posts, showDescription = false } = Astro.props;
             {post.data.draft && <span class="label"> [draft]</span>}
             {showDescription && <span class="log-desc">{post.data.description}</span>}
           </span>
-          <span class="log-read">{post.minutes} min →</span>
+          <span class="log-read">
+            {post.minutes} min<span class="visually-hidden"> read</span> <span aria-hidden="true">→</span>
+          </span>
         </a>
       ))
     )
