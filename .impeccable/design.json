@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T00:00:00Z",
+  "title": "Design System: jaimebuildsthings.dev",
+  "extensions": {
+    "colorMeta": {
+      "blueprint-navy": {
+        "role": "neutral",
+        "displayName": "Blueprint Navy",
+        "canonical": "#0d2b4e",
+        "tonalRamp": ["oklch(15% 0.04 255)", "oklch(28% 0.075 255)", "oklch(40% 0.085 255)", "oklch(52% 0.085 255)", "oklch(64% 0.07 255)", "oklch(76% 0.05 255)", "oklch(87% 0.03 255)", "oklch(95% 0.012 255)"]
+      },
+      "print-line-blue": {
+        "role": "neutral",
+        "displayName": "Print Line Blue",
+        "canonical": "#d6e6f5",
+        "tonalRamp": ["oklch(15% 0.02 245)", "oklch(28% 0.03 245)", "oklch(40% 0.035 245)", "oklch(52% 0.04 245)", "oklch(64% 0.04 245)", "oklch(76% 0.035 245)", "oklch(91% 0.025 245)", "oklch(96% 0.012 245)"]
+      },
+      "print-line-blue-soft": {
+        "role": "neutral",
+        "displayName": "Print Line Blue Soft",
+        "canonical": "#b9d0e6",
+        "tonalRamp": ["oklch(15% 0.02 248)", "oklch(28% 0.035 248)", "oklch(40% 0.04 248)", "oklch(52% 0.045 248)", "oklch(64% 0.045 248)", "oklch(76% 0.042 248)", "oklch(84% 0.04 248)", "oklch(95% 0.015 248)"]
+      },
+      "print-line-blue-muted": {
+        "role": "neutral",
+        "displayName": "Print Line Blue Muted",
+        "canonical": "#93b3d3",
+        "tonalRamp": ["oklch(15% 0.025 250)", "oklch(28% 0.04 250)", "oklch(40% 0.05 250)", "oklch(52% 0.058 250)", "oklch(64% 0.06 250)", "oklch(75% 0.058 250)", "oklch(86% 0.035 250)", "oklch(95% 0.015 250)"]
+      },
+      "marking-orange": {
+        "role": "primary",
+        "displayName": "Marking Orange",
+        "canonical": "#ffa552",
+        "tonalRamp": ["oklch(15% 0.04 65)", "oklch(28% 0.07 65)", "oklch(40% 0.1 65)", "oklch(52% 0.13 65)", "oklch(64% 0.15 65)", "oklch(79% 0.15 65)", "oklch(88% 0.08 65)", "oklch(95% 0.035 65)"]
+      },
+      "print-tint-blue": {
+        "role": "neutral",
+        "displayName": "Print Tint Blue",
+        "canonical": "#2a64a8",
+        "tonalRamp": ["oklch(15% 0.045 258)", "oklch(28% 0.085 258)", "oklch(40% 0.115 258)", "oklch(50% 0.125 258)", "oklch(64% 0.105 258)", "oklch(76% 0.075 258)", "oklch(87% 0.04 258)", "oklch(95% 0.015 258)"]
+      },
+      "drafting-paper": {
+        "role": "neutral",
+        "displayName": "Drafting Paper",
+        "canonical": "#f3efe4",
+        "tonalRamp": ["oklch(15% 0.01 90)", "oklch(28% 0.015 90)", "oklch(40% 0.018 90)", "oklch(52% 0.02 90)", "oklch(64% 0.02 90)", "oklch(76% 0.02 90)", "oklch(87% 0.018 90)", "oklch(95% 0.015 90)"]
+      },
+      "ink-navy": {
+        "role": "neutral",
+        "displayName": "Ink Navy",
+        "canonical": "#14284a",
+        "tonalRamp": ["oklch(15% 0.04 260)", "oklch(28% 0.07 260)", "oklch(40% 0.08 260)", "oklch(52% 0.08 260)", "oklch(64% 0.065 260)", "oklch(76% 0.045 260)", "oklch(87% 0.028 260)", "oklch(95% 0.012 260)"]
+      },
+      "ink-navy-soft": {
+        "role": "neutral",
+        "displayName": "Ink Navy Soft",
+        "canonical": "#33496b",
+        "tonalRamp": ["oklch(15% 0.03 258)", "oklch(28% 0.05 258)", "oklch(40% 0.06 258)", "oklch(52% 0.06 258)", "oklch(64% 0.052 258)", "oklch(76% 0.04 258)", "oklch(87% 0.025 258)", "oklch(95% 0.012 258)"]
+      },
+      "ink-navy-muted": {
+        "role": "neutral",
+        "displayName": "Ink Navy Muted",
+        "canonical": "#4f6683",
+        "tonalRamp": ["oklch(15% 0.025 255)", "oklch(28% 0.04 255)", "oklch(40% 0.05 255)", "oklch(50% 0.055 255)", "oklch(64% 0.048 255)", "oklch(76% 0.036 255)", "oklch(87% 0.022 255)", "oklch(95% 0.01 255)"]
+      },
+      "red-lead-orange": {
+        "role": "primary",
+        "displayName": "Red-Lead Orange",
+        "canonical": "#c2410c",
+        "tonalRamp": ["oklch(15% 0.045 42)", "oklch(28% 0.09 42)", "oklch(40% 0.13 42)", "oklch(55% 0.17 42)", "oklch(66% 0.15 42)", "oklch(77% 0.105 42)", "oklch(88% 0.055 42)", "oklch(95% 0.025 42)"]
+      },
+      "on-red-lead": {
+        "role": "neutral",
+        "displayName": "On Red-Lead",
+        "canonical": "#ffffff",
+        "tonalRamp": ["oklch(15% 0 0)", "oklch(28% 0 0)", "oklch(40% 0 0)", "oklch(52% 0 0)", "oklch(64% 0 0)", "oklch(76% 0 0)", "oklch(88% 0 0)", "oklch(100% 0 0)"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The home page headline. The contact heading and post titles use the same face and weight at smaller clamps." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles." },
+      "title": { "displayName": "Title", "purpose": "Project card names. Post section headings use the same face at 40px." },
+      "body": { "displayName": "Body", "purpose": "General text. Post prose is 18px at line-height 1.7, 72ch wide." },
+      "label": { "displayName": "Label", "purpose": "Uppercase mono labels: card strips, table headers, title block labels, eyebrows, nav and buttons." }
+    },
+    "shadows": [
+      { "name": "print-head-glow", "value": "0 0 12px 2px rgba(255, 165, 82, 0.55)", "purpose": "The 3px orange bar that crosses the screen during a theme switch. The only shadow in the system." }
+    ],
+    "motion": [
+      { "name": "card-reveal", "value": "0.45s ease", "purpose": "Project image filter and tint, from blue print to full color on hover or focus." },
+      { "name": "registration-snap", "value": "0.3s cubic-bezier(0.2, 0.8, 0.2, 1)", "purpose": "Registration marks moving onto a card image's corners." },
+      { "name": "dimension-bar", "value": "0.7s cubic-bezier(0.3, 0.7, 0.2, 1)", "purpose": "The dimension line bar drawing left to right when its heading scrolls into view." },
+      { "name": "dimension-tick", "value": "0.18s ease-out", "purpose": "Dimension line end ticks." },
+      { "name": "eyebrow-type", "value": "0.55s steps(10, end)", "purpose": "Section eyebrow typing in before its dimension line draws." }
+    ],
+    "breakpoints": [
+      { "name": "cards-two-col", "value": "1100px" },
+      { "name": "stacked", "value": "960px" },
+      { "name": "phone", "value": "760px" },
+      { "name": "narrow", "value": "600px" },
+      { "name": "smallest", "value": "360px" }
+    ],
+    "lineWeights": [
+      { "name": "strong", "dark": 0.55, "light": 0.6, "purpose": "Sheet border, card borders, table frames." },
+      { "name": "mid", "dark": 0.35, "light": 0.35, "purpose": "Section dividers and inner cell borders." },
+      { "name": "soft", "dark": 0.22, "light": 0.16, "purpose": "Row dividers." },
+      { "name": "faint", "dark": 0.14, "light": 0.08, "purpose": "Fills." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action in a group, such as Projects in the hero.",
+      "html": "<a href=\"#\" class=\"ds-btn ds-btn-primary\">Projects →</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 24px; font-family: var(--mono); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; color: var(--ink); border: 1px solid rgba(var(--line), var(--l-strong)); } .ds-btn:hover { border-color: var(--ink); } .ds-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; } .ds-btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 500; } .ds-btn-primary:hover { border-color: var(--accent); filter: brightness(1.08); }"
+    },
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "The default outline button for secondary actions.",
+      "html": "<a href=\"#\" class=\"ds-btn-default\">Contact</a>",
+      "css": ".ds-btn-default { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; font-family: var(--mono); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; color: var(--ink); border: 1px solid rgba(var(--line), var(--l-strong)); } .ds-btn-default:hover { border-color: var(--ink); } .ds-btn-default:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }"
+    },
+    {
+      "name": "Outline Accent Button",
+      "kind": "button",
+      "refersTo": "button-outline-accent",
+      "description": "The GitHub link in the header.",
+      "html": "<a href=\"#\" class=\"ds-btn-outline-accent\">GitHub ↗</a>",
+      "css": ".ds-btn-outline-accent { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; color: var(--accent); border: 1px solid var(--accent); } .ds-btn-outline-accent:hover { border-color: var(--ink); } .ds-btn-outline-accent:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }"
+    },
+    {
+      "name": "Tags",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Post and log tags with counts. The current tag is filled.",
+      "html": "<ul class=\"ds-tags\"><li><a href=\"#\">pit-pyro <span class=\"ds-tag-count\">6</span></a></li><li><a href=\"#\" aria-current=\"page\">electronics <span class=\"ds-tag-count\">4</span></a></li><li><a href=\"#\">soldering <span class=\"ds-tag-count\">3</span></a></li></ul>",
+      "css": ".ds-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; font-family: var(--mono); font-size: 12px; } .ds-tags a { display: block; padding: 4px 8px; color: var(--ink); text-decoration: none; border: 1px solid rgba(var(--line), var(--l-mid)); } .ds-tags a:hover { border-color: var(--accent); color: var(--accent); } .ds-tags a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; } .ds-tags a[aria-current='page'] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); } .ds-tag-count { color: var(--muted); } .ds-tags a[aria-current='page'] .ds-tag-count { color: inherit; opacity: 0.75; }"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "A project on the home page: label strip, name, summary, stack and links.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-strip\"><span>PRJ-002</span><span class=\"ds-card-status\">● Prototype</span></div><div class=\"ds-card-body\"><h3>corner-scales</h3><p>DIY wireless corner-weight scales. Four pads with load cells and an ESP32-S3 each, talking over ESP-NOW.</p><ul class=\"ds-card-tags\"><li>Rust</li><li>ESP32-S3</li><li>OpenSCAD</li></ul><div class=\"ds-card-links\"><a href=\"#\">Source ↗</a></div></div></article>",
+      "css": ".ds-card { display: flex; flex-direction: column; max-width: 420px; color: var(--ink); border: 1px solid rgba(var(--line), var(--l-strong)); background: var(--card); } .ds-card-strip { display: flex; justify-content: space-between; padding: 12px 16px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid rgba(var(--line), var(--l-mid)); } .ds-card-status { color: var(--accent); } .ds-card-body { display: flex; flex-direction: column; gap: 14px; padding: 24px; } .ds-card-body h3 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 36px; line-height: 1; text-transform: uppercase; } .ds-card-body p { margin: 0; font-family: var(--sans); font-size: 16px; line-height: 1.55; color: var(--soft); } .ds-card-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; font-family: var(--mono); font-size: 12px; } .ds-card-tags li { padding: 4px 8px; border: 1px solid rgba(var(--line), var(--l-mid)); } .ds-card-links { display: flex; gap: 24px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; } .ds-card-links a { padding: 12px 0; color: inherit; text-decoration: none; } .ds-card-links a:hover { text-decoration: underline; text-underline-offset: 4px; } .ds-card-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "Header navigation: numbered mono items, with the current page in the accent.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\"><span class=\"ds-nav-num\">01</span> Projects</a><a href=\"#\"><span class=\"ds-nav-num\">02</span> About</a><a href=\"#\" aria-current=\"page\"><span class=\"ds-nav-num\">03</span> Log</a><a href=\"#\"><span class=\"ds-nav-num\">04</span> Contact</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 4px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; } .ds-nav a { padding: 14px; color: var(--ink); text-decoration: none; } .ds-nav a:hover { text-decoration: underline; text-underline-offset: 4px; } .ds-nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; } .ds-nav a[aria-current='page'] { color: var(--accent); } .ds-nav-num { color: var(--muted); }"
+    },
+    {
+      "name": "Log Row",
+      "kind": "custom",
+      "description": "One post in the revision table: revision letter, date, title with description, reading time.",
+      "html": "<div class=\"ds-log\"><a href=\"#\" class=\"ds-log-row\"><span class=\"ds-log-rev\">H</span><span class=\"ds-log-meta\">2026-11-12</span><span class=\"ds-log-title\">Pit-pyro: the screen test<span class=\"ds-log-desc\">The screen was the last part I had not seen working.</span></span><span class=\"ds-log-meta ds-log-read\">5 min →</span></a></div>",
+      "css": ".ds-log { border-top: 1px solid rgba(var(--line), var(--l-strong)); } .ds-log-row { display: grid; grid-template-columns: 96px 160px minmax(0, 1fr) 120px; gap: 16px; align-items: baseline; padding: 22px 0; color: var(--ink); text-decoration: none; border-bottom: 1px solid rgba(var(--line), var(--l-soft)); } .ds-log-row:hover .ds-log-title { color: var(--accent); } .ds-log-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; } .ds-log-rev { font-family: var(--mono); color: var(--accent); } .ds-log-meta { font-family: var(--mono); font-size: 14px; color: var(--muted); } .ds-log-read { text-align: right; } .ds-log-title { font-family: var(--sans); font-size: 22px; font-weight: 500; line-height: 1.3; } .ds-log-desc { display: block; margin-top: 6px; font-size: 16px; font-weight: 400; color: var(--soft); }"
+    },
+    {
+      "name": "Title Block",
+      "kind": "custom",
+      "description": "The page footer: a drawing title block with project, author, sheet, revision, feed and year.",
+      "html": "<footer class=\"ds-title-block\"><div class=\"ds-tb-cell\"><span class=\"ds-tb-label\">Project</span><span>jaimebuildsthings.dev</span></div><div class=\"ds-tb-cell\"><span class=\"ds-tb-label\">Drawn by</span><span>Jaime</span></div><div class=\"ds-tb-cell\"><span class=\"ds-tb-label\">Sheet</span><span>HOME</span></div><div class=\"ds-tb-cell\"><span class=\"ds-tb-label\">Rev</span><span class=\"ds-tb-rev\">H</span></div></footer>",
+      "css": ".ds-title-block { display: grid; grid-template-columns: 2fr repeat(3, minmax(0, 1fr)); color: var(--ink); border-top: 1.5px solid rgba(var(--line), var(--l-strong)); font-family: var(--mono); font-size: 15px; } .ds-tb-cell { display: flex; flex-direction: column; gap: 6px; padding: 16px 24px; min-width: 0; border-right: 1px solid rgba(var(--line), var(--l-mid)); } .ds-tb-cell:last-child { border-right: 0; } .ds-tb-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); } .ds-tb-rev { color: var(--accent); }"
+    },
+    {
+      "name": "Dimension Line",
+      "kind": "custom",
+      "description": "A section heading with its eyebrow and a measured line carrying a real value.",
+      "html": "<div class=\"ds-dim\"><div class=\"ds-dim-eyebrow\">Section 01</div><h2 class=\"ds-dim-title\">Projects</h2><div class=\"ds-dim-line\"><i class=\"ds-dim-tick ds-dim-l\"></i><i class=\"ds-dim-bar\"></i><i class=\"ds-dim-tick ds-dim-r\"></i><span class=\"ds-dim-val\">3 items</span></div></div>",
+      "css": ".ds-dim { width: fit-content; color: var(--ink); } .ds-dim-eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); } .ds-dim-title { margin: 12px 0 0; font-family: var(--display); font-weight: 800; font-size: 72px; line-height: 0.9; text-transform: uppercase; } .ds-dim-line { position: relative; height: 14px; margin-top: 14px; } .ds-dim-bar { position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: rgba(var(--line), 0.6); } .ds-dim-tick { position: absolute; top: 0; width: 1.5px; height: 14px; background: rgba(var(--line), 0.8); } .ds-dim-l { left: 0; } .ds-dim-r { right: 0; } .ds-dim-val { position: absolute; right: 12px; top: -16px; padding: 0 6px; background: var(--ground); font: 400 11px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Blueprint",
+    "overview": "Every page is one sheet of a technical drawing. The page has a ruled border, a column ruler along the top, a two-level grid behind the content, and a title block in the footer that gives the project, the author, the sheet name and the current revision letter. Content is labelled the way a drawing is labelled: sections are numbered, projects have part numbers (PRJ-001), posts have drawing numbers (LOG-001) and revision letters, and headings carry dimension lines with a measured value.\n\nThe dark theme is a blueprint: pale blue lines on a navy ground. The light theme is a whiteprint: navy ink on cream drafting paper. Both use one orange accent. The theme follows the system setting unless the visitor picks one with the toggle in the header.\n\nThe system is flat and made of lines. Boxes are drawn with 1px rules at four fixed line weights, corners are square, and the grid is the only background. Type does the rest: very large condensed uppercase headings, a plain sans for reading, and uppercase monospace for every label.",
+    "keyCharacteristics": [
+      "One sheet per page: border, ruler, grid, title block.",
+      "Two themes with the same structure: blueprint (dark) and whiteprint (light).",
+      "Lines and borders separate things. Surfaces are flat.",
+      "Square corners everywhere.",
+      "One orange accent per theme.",
+      "Drawing conventions carry real information: numbers, revision letters, dimensions, status."
+    ],
+    "rules": [
+      { "name": "The Line Weight Rule", "body": "Lines are never a separate color. They are the text color at one of four opacities: strong (0.55 dark, 0.6 light) for the sheet border, card borders and table frames; mid (0.35) for section dividers and inner cell borders; soft (0.22 dark, 0.16 light) for row dividers; faint (0.14 dark, 0.08 light) for fills. The grid uses 0.1 for major lines and 0.04 for minor lines (0.09 and 0.035 in light).", "section": "colors" },
+      { "name": "The Same Roles Rule", "body": "Every color is a role with a blueprint value and a whiteprint value. Components use the role (--ground, --ink, --soft, --muted, --accent, --on-accent), never a literal color, so both themes stay in step.", "section": "colors" },
+      { "name": "The Three Faces Rule", "body": "Display is for headings, sans is for sentences, mono is for labels, numbers, dates, tags, buttons and navigation. A given kind of text always uses the same face.", "section": "typography" },
+      { "name": "The Uppercase Rule", "body": "Display headings and mono labels are uppercase. Sentences in the sans face are never uppercase.", "section": "typography" }
+    ],
+    "dos": [
+      "Do keep every corner square (radius 0) on every box, image and control.",
+      "Do draw separation with 1px rules at the four line weights from the Line Weight Rule.",
+      "Do use the color roles (--ground, --ink, --soft, --muted, --accent, --on-accent) so a change works in both themes, and check both themes.",
+      "Do use mono uppercase for labels, numbers, dates, tags, buttons and navigation.",
+      "Do make drawing conventions carry real information: a real count on a dimension line, a real revision letter, a real status.",
+      "Do keep touch targets at 44px or taller, as the buttons, menu and toggle already are.",
+      "Do honor prefers-reduced-motion for any new motion, as the card and dimension-line animations do."
+    ],
+    "donts": [
+      "Don't round corners. No border-radius on buttons, cards, tags, images, inputs or panels.",
+      "Don't add decorative gradients, blur or translucent glass panels. The ruled grid is the only background."
+    ]
+  }
+}
