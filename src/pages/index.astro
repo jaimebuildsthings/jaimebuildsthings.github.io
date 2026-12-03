@@ -200,6 +200,11 @@ const spec = [
     max-width: 600px;
     font-size: clamp(18px, 1.6vw, 21px);
     line-height: 1.5;
+    text-wrap: pretty;
+  }
+  /* keep the date whole when the label wraps on narrow phones */
+  .latest time {
+    white-space: nowrap;
   }
   .latest {
     display: flex;
@@ -387,6 +392,7 @@ const spec = [
     margin: 0;
     font-size: 16px;
     color: var(--soft);
+    text-wrap: pretty;
   }
   .tags {
     display: flex;
@@ -429,6 +435,7 @@ const spec = [
     font-size: 18px;
     line-height: 1.6;
     color: var(--soft);
+    text-wrap: pretty;
   }
   .bom {
     width: 100%;
@@ -484,7 +491,7 @@ const spec = [
     font-size: clamp(15px, 1.5vw, 20px);
   }
   .contact-links a {
-    padding: 10px 0;
+    padding: 11px 0;
     overflow-wrap: anywhere;
   }
   .email {
