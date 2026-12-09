@@ -2,9 +2,19 @@
 import Base from '../../layouts/Base.astro';
 import LogTable from '../../components/LogTable.astro';
 import TagList from '../../components/TagList.astro';
+import { projects } from '../../data/projects';
 import { allTags, getPosts } from '../../lib/posts';
 
 const posts = await getPosts();
+
+// Two short rows in place of every tag: the builds, then topics with more than one entry.
+// A topic with a single entry is still linked from its post.
+const tags = allTags(posts);
+const buildTags = new Set(projects.map((p) => p.tag));
+const groups = [
+  { label: 'Builds', tags: tags.filter((t) => buildTags.has(t.tag)) },
+  { label: 'Topics', tags: tags.filter((t) => !buildTags.has(t.tag) && t.count > 1) },
+].filter((g) => g.tags.length > 0);
 ---
 
 <Base title="Revision log" description="Build notes and project updates." sheet="LOG">
@@ -14,7 +24,20 @@ const posts = await getPosts();
         <div class="eyebrow">Section 02 · {posts.length} {posts.length === 1 ? 'entry' : 'entries'}</div>
         <h1 id="log-title" class="section-title">Revision log</h1>
         <p class="intro">Build notes and project updates.</p>
-        <div class="tags"><TagList tags={allTags(posts)} /></div>
+        {
+          groups.length > 0 && (
+            <div class="tags">
+              {groups.map((g) => (
+                <div class="tag-group">
+                  <span class="label" aria-hidden="true">
+                    {g.label}
+                  </span>
+                  <TagList tags={g.tags} label={g.label} />
+                </div>
+              ))}
+            </div>
+          )
+        }
       </div>
       <a href="/rss.xml" class="text-link">Subscribe via RSS ↗</a>
     </div>
@@ -55,6 +78,18 @@ const posts = await getPosts();
     }
   }
   .tags {
-    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .tag-group {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .tag-group .label {
+    flex: none;
+    width: 64px;
   }
 </style>
