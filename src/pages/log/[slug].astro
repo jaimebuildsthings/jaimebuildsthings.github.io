@@ -154,7 +154,7 @@ const toc = headings.filter((h) => h.depth === 2);
     border: 1px solid rgba(var(--line), var(--l-strong));
     align-self: flex-start;
     font-family: var(--mono);
-    font-size: 14px;
+    font-size: var(--fs-ui);
   }
   .meta > div {
     display: flex;
@@ -167,7 +167,7 @@ const toc = headings.filter((h) => h.depth === 2);
     border-right: 0;
   }
   .meta dt {
-    font-size: 10px;
+    font-size: var(--fs-micro);
   }
   .meta dd {
     margin: 0;
@@ -177,15 +177,16 @@ const toc = headings.filter((h) => h.depth === 2);
     max-width: 22ch;
     font-family: var(--display);
     font-weight: 900;
-    font-size: clamp(52px, 7.5vw, 112px);
+    font-size: var(--fs-page-title);
     line-height: 0.9;
     text-transform: uppercase;
     overflow-wrap: break-word;
+    text-wrap: balance;
   }
   .desc {
     margin: 0;
     max-width: 60ch;
-    font-size: clamp(18px, 1.6vw, 21px);
+    font-size: var(--fs-lede);
     color: var(--soft);
   }
   .tags {
@@ -196,7 +197,7 @@ const toc = headings.filter((h) => h.depth === 2);
     padding: 0;
     list-style: none;
     font-family: var(--mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
   }
   .tags a {
     display: block;
@@ -233,7 +234,7 @@ const toc = headings.filter((h) => h.depth === 2);
   .toc {
     position: sticky;
     top: 24px;
-    font-size: 14px;
+    font-size: var(--fs-ui);
   }
   .toc ol {
     margin: 12px 0 0;
@@ -254,7 +255,7 @@ const toc = headings.filter((h) => h.depth === 2);
   .toc-num {
     display: block;
     font-family: var(--mono);
-    font-size: 11px;
+    font-size: var(--fs-micro);
     letter-spacing: 0.1em;
     color: var(--accent);
   }
@@ -301,7 +302,7 @@ const toc = headings.filter((h) => h.depth === 2);
     grid-column: 2;
   }
   .pager-title {
-    font-size: 18px;
+    font-size: var(--fs-prose);
     font-weight: 500;
   }
 
@@ -325,7 +326,7 @@ const toc = headings.filter((h) => h.depth === 2);
       grid-column: 1;
     }
     .prose {
-      font-size: 17px;
+      font-size: var(--fs-body);
     }
   }
 </style>

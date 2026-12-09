@@ -34,12 +34,12 @@ const posts = await getPosts();
     margin-bottom: 48px;
   }
   h1.section-title {
-    font-size: clamp(64px, 10vw, 120px);
+    font-size: var(--fs-page-title);
   }
   .intro {
     margin: 20px 0 0;
     max-width: 560px;
-    font-size: 18px;
+    font-size: var(--fs-prose);
     color: var(--soft);
   }
   @media (max-width: 760px) {

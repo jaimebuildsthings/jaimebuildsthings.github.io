@@ -9,6 +9,23 @@
   --sans: 'IBM Plex Sans', system-ui, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
+  /* type scale: one size per role. Display face. */
+  --fs-display: clamp(92px, 13vw, 188px); /* home headline */
+  --fs-display-sm: clamp(60px, 10vw, 148px); /* contact heading */
+  --fs-page-title: clamp(52px, 8vw, 112px); /* post, log and tag page titles */
+  --fs-headline: clamp(56px, 7vw, 88px); /* section titles */
+  --fs-title: clamp(32px, 28px + 1vw, 36px); /* card names, post section headings */
+  /* Sans face. */
+  --fs-subhead: clamp(20px, 16px + 0.8vw, 22px); /* log entry titles, h3 */
+  --fs-lede: clamp(18px, 1.6vw, 21px);
+  --fs-prose: 18px; /* long reading text */
+  --fs-body: 17px;
+  --fs-small: 16px; /* secondary text, tables */
+  /* Mono face. */
+  --fs-ui: 14px; /* nav, buttons, links, dates, values */
+  --fs-label: 12px; /* labels, tags, table headers */
+  --fs-micro: 11px; /* ruler, cell labels */
+
   /* dark (default) */
   --ground: #0d2b4e;
   --ink: #d6e6f5;
@@ -97,7 +114,7 @@ html {
 body {
   margin: 0;
   font-family: var(--sans);
-  font-size: 17px;
+  font-size: var(--fs-body);
   line-height: 1.55;
   color: var(--ink);
   background-color: var(--ground);
@@ -202,14 +219,14 @@ svg {
 }
 .label {
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: var(--fs-label);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
 }
 .eyebrow {
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: var(--fs-ui);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent);
@@ -222,9 +239,10 @@ svg {
   margin: 12px 0 0;
   font-family: var(--display);
   font-weight: 800;
-  font-size: clamp(56px, 7vw, 88px);
+  font-size: var(--fs-headline);
   line-height: 0.9;
   text-transform: uppercase;
+  text-wrap: balance;
 }
 
 .btn {
@@ -235,7 +253,7 @@ svg {
   min-height: 48px;
   padding: 0 24px;
   font-family: var(--mono);
-  font-size: 14px;
+  font-size: var(--fs-ui);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   border: 1px solid rgba(var(--line), var(--l-strong));
@@ -261,7 +279,7 @@ svg {
 
 .text-link {
   font-family: var(--mono);
-  font-size: 14px;
+  font-size: var(--fs-ui);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 12px 0;
@@ -278,7 +296,7 @@ svg {
   align-items: center;
   gap: 12px;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: var(--fs-label);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
@@ -289,7 +307,7 @@ svg {
 @media (max-width: 600px) {
   .dim {
     gap: 8px;
-    font-size: 10px;
+    font-size: var(--fs-micro);
     letter-spacing: 0.08em;
   }
   /* let the label wrap rather than push past the column on narrow phones */
@@ -345,27 +363,27 @@ svg {
 .log-date,
 .log-read {
   font-family: var(--mono);
-  font-size: 14px;
+  font-size: var(--fs-ui);
   color: var(--muted);
 }
 .log-read {
   text-align: right;
 }
 .log-title {
-  font-size: 22px;
+  font-size: var(--fs-subhead);
   font-weight: 500;
   line-height: 1.3;
 }
 .log-desc {
   display: block;
   margin-top: 6px;
-  font-size: 16px;
+  font-size: var(--fs-small);
   font-weight: 400;
   color: var(--soft);
   text-wrap: pretty;
 }
 .log-head .log-read {
-  font-size: 12px;
+  font-size: var(--fs-label);
 }
 .log-empty {
   padding: 32px 0;
@@ -387,26 +405,25 @@ svg {
   }
   .log-row .log-rev {
     grid-area: rev;
-    font-size: 12px;
+    font-size: var(--fs-label);
   }
   .log-row .log-date {
     grid-area: date;
-    font-size: 12px;
+    font-size: var(--fs-label);
   }
   .log-row .log-read {
     grid-area: read;
-    font-size: 12px;
+    font-size: var(--fs-label);
   }
   .log-row .log-title {
     grid-area: title;
-    font-size: 19px;
   }
 }
 
 /* ---------- prose (blog posts) ---------- */
 .prose {
   counter-reset: h2;
-  font-size: 18px;
+  font-size: var(--fs-prose);
   line-height: 1.7;
   max-width: 72ch;
 }
@@ -422,12 +439,13 @@ svg {
 .prose h3 {
   margin: 56px 0 0;
   line-height: 1.15;
+  text-wrap: balance;
 }
 .prose h2 {
   counter-increment: h2;
   font-family: var(--display);
   font-weight: 800;
-  font-size: 40px;
+  font-size: var(--fs-title);
   text-transform: uppercase;
   padding-top: 20px;
   border-top: 1px solid rgba(var(--line), var(--l-mid));
@@ -437,13 +455,13 @@ svg {
   display: block;
   margin-bottom: 8px;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: var(--fs-label);
   font-weight: 400;
   letter-spacing: 0.14em;
   color: var(--accent);
 }
 .prose h3 {
-  font-size: 22px;
+  font-size: var(--fs-subhead);
   font-weight: 600;
 }
 .prose a {
@@ -485,7 +503,7 @@ svg {
   display: block;
   margin-bottom: 6px;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: var(--fs-label);
   letter-spacing: 0.14em;
   color: var(--accent);
 }
@@ -510,14 +528,14 @@ svg {
 }
 .prose figcaption {
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: var(--fs-ui);
   line-height: 1.5;
   color: var(--muted);
 }
 .prose table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 16px;
+  font-size: var(--fs-small);
   border: 1px solid rgba(var(--line), var(--l-strong));
 }
 .prose th,
@@ -528,7 +546,7 @@ svg {
 }
 .prose th {
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: var(--fs-label);
   font-weight: 400;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -540,7 +558,7 @@ svg {
     display: block;
     max-width: 100%;
     overflow-x: auto;
-    font-size: 14px;
+    font-size: var(--fs-ui);
   }
   .prose th,
   .prose td {
@@ -560,7 +578,7 @@ svg {
 /* code blocks (Shiki dual theme) */
 .prose pre {
   font-family: var(--mono);
-  font-size: 14.5px;
+  font-size: var(--fs-ui);
   line-height: 1.6;
   padding: 20px 22px;
   overflow-x: auto;

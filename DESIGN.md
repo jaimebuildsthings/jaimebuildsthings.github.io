@@ -21,6 +21,16 @@ typography:
     fontWeight: 900
     lineHeight: 0.84
     letterSpacing: "-0.01em"
+  display-sm:
+    fontFamily: "'Big Shoulders Display', 'Arial Narrow', sans-serif"
+    fontSize: "clamp(60px, 10vw, 148px)"
+    fontWeight: 900
+    lineHeight: 0.86
+  page-title:
+    fontFamily: "'Big Shoulders Display', 'Arial Narrow', sans-serif"
+    fontSize: "clamp(52px, 8vw, 112px)"
+    fontWeight: 900
+    lineHeight: 0.9
   headline:
     fontFamily: "'Big Shoulders Display', 'Arial Narrow', sans-serif"
     fontSize: "clamp(56px, 7vw, 88px)"
@@ -28,17 +38,47 @@ typography:
     lineHeight: 0.9
   title:
     fontFamily: "'Big Shoulders Display', 'Arial Narrow', sans-serif"
-    fontSize: "36px"
+    fontSize: "clamp(32px, 28px + 1vw, 36px)"
     fontWeight: 800
     lineHeight: 1
+  subhead:
+    fontFamily: "'IBM Plex Sans', system-ui, sans-serif"
+    fontSize: "clamp(20px, 16px + 0.8vw, 22px)"
+    fontWeight: 500
+    lineHeight: 1.3
+  lede:
+    fontFamily: "'IBM Plex Sans', system-ui, sans-serif"
+    fontSize: "clamp(18px, 1.6vw, 21px)"
+    fontWeight: 400
+    lineHeight: 1.5
+  prose:
+    fontFamily: "'IBM Plex Sans', system-ui, sans-serif"
+    fontSize: "18px"
+    fontWeight: 400
+    lineHeight: 1.7
   body:
     fontFamily: "'IBM Plex Sans', system-ui, sans-serif"
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.55
+  small:
+    fontFamily: "'IBM Plex Sans', system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.55
+  ui:
+    fontFamily: "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+    fontSize: "14px"
+    fontWeight: 400
+    letterSpacing: "0.08em"
   label:
     fontFamily: "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
     fontSize: "12px"
+    fontWeight: 400
+    letterSpacing: "0.12em"
+  micro:
+    fontFamily: "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+    fontSize: "11px"
     fontWeight: 400
     letterSpacing: "0.12em"
 rounded:
@@ -140,11 +180,30 @@ Two palettes with the same roles: pale blue on navy for the blueprint, navy on c
 **Character:** Tall condensed uppercase headings set very large and very tight, like the lettering on a drawing's title. Reading text is a plain technical sans. Everything that labels, numbers or measures is uppercase monospace with wide tracking.
 
 ### Hierarchy
-- **Display** (900, clamp(92px, 13vw, 188px), line-height 0.84, uppercase): the home page headline only. The contact heading uses the same weight at clamp(60px, 10vw, 148px), and post titles at clamp(52px, 7.5vw, 112px) with a 22ch maximum width.
-- **Headline** (800, clamp(56px, 7vw, 88px), line-height 0.9, uppercase): section titles.
-- **Title** (800, 36px, line-height 1, uppercase): project card names. Post section headings (`h2` in prose) use the same face at 40px.
-- **Body** (400, 17px, line-height 1.55): general text. Post prose is 18px at line-height 1.7 with a 72ch maximum width. Ledes are clamp(18px, 1.6vw, 21px).
-- **Label** (400, 12px, letter-spacing 0.12em, uppercase): card strips, table headers, title block labels. Eyebrows are 13px at 0.14em in the accent color. Nav and buttons are 13px to 14px at 0.08em to 0.1em.
+Every font size is a role token (`--fs-*` in `src/styles/global.css`). Styles use the token, never a literal size.
+
+Display face, uppercase:
+- **Display** (`--fs-display`, 900, clamp(92px, 13vw, 188px), line-height 0.84): the home page headline only.
+- **Display small** (`--fs-display-sm`, 900, clamp(60px, 10vw, 148px)): the contact heading.
+- **Page title** (`--fs-page-title`, 900, clamp(52px, 8vw, 112px), line-height 0.9): post titles (22ch maximum width), the log page title and tag page titles.
+- **Headline** (`--fs-headline`, 800, clamp(56px, 7vw, 88px), line-height 0.9): section titles.
+- **Title** (`--fs-title`, 800, clamp(32px, 28px + 1vw, 36px), line-height 1): project card names and post section headings (`h2` in prose).
+
+Sans face:
+- **Subhead** (`--fs-subhead`, 500 to 600, clamp(20px, 16px + 0.8vw, 22px)): log entry titles, `h3` in prose, the 404 message.
+- **Lede** (`--fs-lede`, clamp(18px, 1.6vw, 21px)): the hero lede and post descriptions.
+- **Prose** (`--fs-prose`, 18px, line-height 1.7, 72ch maximum width): post text, the spec sheet paragraph, intros. Post text drops to Body at 600px and below.
+- **Body** (`--fs-body`, 17px, line-height 1.55): the page default.
+- **Small** (`--fs-small`, 16px): card summaries, post descriptions in the log table, tables.
+
+Mono face:
+- **UI** (`--fs-ui`, 14px, 0.08em to 0.14em, mostly uppercase): navigation, buttons, text links, eyebrows, dates, title block values, figure captions, code blocks.
+- **Label** (`--fs-label`, 12px, 0.12em, uppercase): card strips, tags, table headers, dimension line values.
+- **Micro** (`--fs-micro`, 11px): the column ruler and the small labels above title block and post meta values.
+
+Three sizes sit outside the scale on purpose: the 404 numeral (clamp(120px, 22vw, 280px)), the contact links (clamp(15px, 1.5vw, 20px), sized so the email address fits a 320px screen), and the hero figure callouts, which are in SVG drawing units.
+
+Headings use `text-wrap: balance`. Paragraphs use `text-wrap: pretty`.
 
 ### Named Rules
 **The Three Faces Rule.** Display is for headings, sans is for sentences, mono is for labels, numbers, dates, tags, buttons and navigation. A given kind of text always uses the same face.
@@ -212,26 +271,26 @@ Rectangular outline boxes with a mono uppercase label.
 - **Image behavior:** on devices with hover, images rest in greyscale under the theme tint. Hovering or focusing the card brings the image to full color over 0.45s and snaps 12px accent registration marks onto the four corners over 0.3s. Touch devices show full color. Reduced motion removes the transitions.
 
 ### Navigation
-- **Style:** mono 13px uppercase at 0.1em. Each item has a two-digit number in the muted color before its label.
+- **Style:** mono 14px uppercase at 0.1em. Each item has a two-digit number in the muted color before its label.
 - **States:** hover underlines. The current page is in the accent color.
-- **Brand:** the logo mark in an accent stroke and the site name in mono 15px, with `.dev` in the accent.
+- **Brand:** the logo mark in an accent stroke and the site name in mono 14px (12px at 960px and below), with `.dev` in the accent.
 - **Mobile:** a 48px menu button opens a panel under the header with one full-width row per item, separated by soft rules. Picking an in-page link closes it.
 - **Theme toggle:** a 48px icon button that shows the icon for the theme it switches to. Hover turns it accent.
 
 ### Sheet frame, ruler and title block
-The frame is the 1.5px border around every page. The ruler is a row of numbered cells in mono 11px under the top edge. The title block is the footer: a six-cell grid (project, drawn by, sheet, rev, feed, year) in mono 15px, each cell with an 11px label above its value and a mid-weight rule between cells. The revision letter is in the accent. At 960px and below it becomes a two-column grid.
+The frame is the 1.5px border around every page. The ruler is a row of numbered cells in mono 11px under the top edge. The title block is the footer: a six-cell grid (project, drawn by, sheet, rev, feed, year) in mono 14px, each cell with an 11px label above its value and a mid-weight rule between cells. The revision letter is in the accent. At 960px and below it becomes a two-column grid.
 
 ### Dimension line
 A measured line under a section heading: a 1.5px bar with a tick at each end and a small mono accent value sitting on the bar (for example "3 items"). When the heading scrolls into view the eyebrow types in, then the left tick, bar, right tick and value draw in order. A second form (`.dim`) puts a label between two bars, used above the hero headline.
 
 ### Log table
-A list of posts styled as a revision table: a strong rule on top, a label header row, and one row per post with the revision letter in accent mono, the date and reading time in muted mono, and the title at 22px weight 500 with the description below in the soft color. Hovering a row turns the title accent.
+A list of posts styled as a revision table: a strong rule on top, a label header row, and one row per post with the revision letter in accent mono, the date and reading time in muted mono, and the title at 20px to 22px weight 500 with the description below in the soft color. Hovering a row turns the title accent.
 
 ### Post meta strip
-A row of boxed cells under a post title (drawing number, revision, date, reading time), each with a 10px label over a 14px mono value, in a strong-weight frame with mid-weight dividers.
+A row of boxed cells under a post title (drawing number, revision, date, reading time), each with an 11px label over a 14px mono value, in a strong-weight frame with mid-weight dividers.
 
 ### Prose
-Post body text. `h2` headings are display 40px uppercase with a rule above and an accent "§ n" counter in mono. List markers are an accent dash. Links are accent and underlined. Blockquotes are dashed boxes labelled NOTE. Images, tables and code blocks have a strong-weight border, and inline code sits in a mid-weight box on the card fill. Tables scroll on their own at 600px and below.
+Post body text. `h2` headings are display 32px to 36px uppercase with a rule above and an accent "§ n" counter in mono. List markers are an accent dash. Links are accent and underlined. Blockquotes are dashed boxes labelled NOTE. Images, tables and code blocks have a strong-weight border, and inline code sits in a mid-weight box on the card fill. Tables scroll on their own at 600px and below.
 
 ## Do's and Don'ts
 
