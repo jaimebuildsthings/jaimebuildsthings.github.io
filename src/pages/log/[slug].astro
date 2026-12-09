@@ -2,7 +2,8 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import LogTable from '../../components/LogTable.astro';
-import { getPosts, isoDate, relatedPosts, tagHref, type Post } from '../../lib/posts';
+import TagList from '../../components/TagList.astro';
+import { getPosts, isoDate, relatedPosts, type Post } from '../../lib/posts';
 import { SITE } from '../../site.config';
 
 export async function getStaticPaths() {
@@ -54,17 +55,7 @@ const toc = headings.filter((h) => h.depth === 2);
       </dl>
       <h1>{post.data.title}</h1>
       <p class="desc">{post.data.description}</p>
-      {
-        post.data.tags.length > 0 && (
-          <ul class="tags" aria-label="Tags">
-            {post.data.tags.map((t) => (
-              <li>
-                <a href={tagHref(t)}>{t}</a>
-              </li>
-            ))}
-          </ul>
-        )
-      }
+      <TagList tags={post.data.tags.map((tag) => ({ tag }))} />
     </header>
 
     <div class="post-grid">
@@ -188,26 +179,6 @@ const toc = headings.filter((h) => h.depth === 2);
     max-width: 60ch;
     font-size: var(--fs-lede);
     color: var(--soft);
-  }
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-family: var(--mono);
-    font-size: var(--fs-label);
-  }
-  .tags a {
-    display: block;
-    padding: 4px 8px;
-    border: 1px solid rgba(var(--line), var(--l-mid));
-  }
-  .tags a:hover {
-    text-decoration: none;
-    border-color: var(--accent);
-    color: var(--accent);
   }
   .related {
     margin-top: 72px;
