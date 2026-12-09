@@ -3,7 +3,7 @@ export const SITE = {
   name: 'jaimebuildsthings.dev',
   author: 'Jaime',
   title: 'Jaime builds things',
-  description: 'Full-stack engineer in Dallas with a frontend focus. TypeScript and React by day, open hardware for grassroots motorsport after hours.',
+  description: 'Full-stack engineer in Dallas with a frontend focus, mostly TypeScript and React. I build hardware and software projects and post the steps so others can build them.',
   url: 'https://jaimebuildsthings.dev',
   github: 'https://github.com/jaimebuildsthings',
   githubLabel: 'github.com/jaimebuildsthings',
