@@ -85,6 +85,8 @@ const spec = [
                 <i class="reg tr" aria-hidden="true" />
                 <i class="reg bl" aria-hidden="true" />
                 <i class="reg br" aria-hidden="true" />
+                {/* the image goes where the card title goes; hidden from keyboard and screen readers, which already have the title link */}
+                {p.href && <a class="media-link" href={p.href} tabindex="-1" aria-hidden="true" />}
               </div>
             )}
             <div class="card-body">
@@ -282,6 +284,10 @@ const spec = [
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  .media-link {
+    position: absolute;
+    inset: 0;
   }
   .tint {
     position: absolute;

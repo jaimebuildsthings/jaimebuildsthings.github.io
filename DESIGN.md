@@ -7,7 +7,7 @@ colors:
   print-line-blue-soft: "#b9d0e6"
   print-line-blue-muted: "#93b3d3"
   marking-orange: "#ffa552"
-  print-tint-blue: "#2a64a8"
+  print-tint-blue: "#7fb2ea"
   drafting-paper: "#f3efe4"
   ink-navy: "#14284a"
   ink-navy-soft: "#33496b"
@@ -160,7 +160,7 @@ Two palettes with the same roles: pale blue on navy for the blueprint, navy on c
 - **Print Line Blue** (`print-line-blue`): body text and headings in the blueprint theme. Every rule, border and grid line is this color at a fixed opacity.
 - **Print Line Blue Soft** (`print-line-blue-soft`): secondary text, such as card summaries, post descriptions and section list links.
 - **Print Line Blue Muted** (`print-line-blue-muted`): labels, dates, reading times, table headers and dimension lines.
-- **Print Tint Blue** (`print-tint-blue`): the overlay that turns project images into a blue print at rest. It is blended with `multiply`.
+- **Print Tint Blue** (`print-tint-blue`): the overlay that turns project images into a blue print at rest. It is blended with `multiply`, and is light enough that a white background prints as pale blue and the part stays readable.
 - **Drafting Paper** (`drafting-paper`): the page ground in the whiteprint theme. Cards use it at 85% opacity and plates at 96%.
 - **Ink Navy** (`ink-navy`): body text, headings and all line work in the whiteprint theme. It is also the image tint there, blended with `color`.
 - **Ink Navy Soft** (`ink-navy-soft`): secondary text in the whiteprint theme.
@@ -268,7 +268,7 @@ Rectangular outline boxes with a mono uppercase label.
 - **Border:** 1px strong-weight.
 - **Structure:** a label strip across the top with the part number on the left and an accent status on the right, then a 16:10 image in a mid-weight frame with a 16px margin, then the body.
 - **Internal Padding:** 12px by 16px in the strip, 8px 24px 24px in the body, 14px between body items.
-- **Image behavior:** on devices with hover, images rest in greyscale under the theme tint. Hovering or focusing the card brings the image to full color over 0.45s and snaps 12px accent registration marks onto the four corners over 0.3s. Touch devices show full color. Reduced motion removes the transitions.
+- **Image behavior:** on devices with hover, images rest in greyscale under the theme tint. Hovering or focusing the card brings the image to full color over 0.45s and snaps 12px accent registration marks onto the four corners over 0.3s. Touch devices show full color. Reduced motion removes the transitions. The image links to the same place as the card title.
 
 ### Navigation
 - **Style:** mono 14px uppercase at 0.1em. Each item has a two-digit number in the muted color before its label.
