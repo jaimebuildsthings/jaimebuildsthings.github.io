@@ -286,8 +286,11 @@ A measured line under a section heading: a 1.5px bar with a tick at each end and
 ### Log table
 A list of posts styled as a revision table: a strong rule on top, a label header row, and one row per post with the revision letter in accent mono, the date and reading time in muted mono, and the title at 20px to 22px weight 500 with the description below in the soft color. Hovering a row turns the title accent.
 
+### Build page
+A tag page whose tag belongs to a project. The head has the project name as the page title, its summary, a status and stack fact list in mono, text links to the source and live site, and the project image in a strong-weight frame beside it (below it at 960px and below). The log table under it lists the build's posts oldest first, with a step number (01, 02 …) in the accent in place of the revision letter. On a post, the same step table replaces the related list; the row for the post being read is not a link and says "This entry" in the accent.
+
 ### Post meta strip
-A row of boxed cells under a post title (drawing number, revision, date, reading time), each with an 11px label over a 14px mono value, in a strong-weight frame with mid-weight dividers.
+A row of boxed cells under a post title (build and step when the post belongs to a build, drawing number, revision, date, reading time), each with an 11px label over a 14px mono value, in a strong-weight frame with mid-weight dividers.
 
 ### Prose
 Post body text. `h2` headings are display 32px to 36px uppercase with a rule above and an accent "§ n" counter in mono. List markers are an accent dash. Links are accent and underlined. Blockquotes are dashed boxes labelled NOTE. Images, tables and code blocks have a strong-weight border, and inline code sits in a mid-weight box on the card fill. Tables scroll on their own at 600px and below.

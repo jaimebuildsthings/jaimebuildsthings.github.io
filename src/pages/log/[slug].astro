@@ -3,15 +3,21 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import LogTable from '../../components/LogTable.astro';
 import TagList from '../../components/TagList.astro';
-import { getPosts, isoDate, relatedPosts, type Post } from '../../lib/posts';
+import { buildForPost, getPosts, isoDate, relatedPosts, tagHref, type Build, type Post } from '../../lib/posts';
 import { SITE } from '../../site.config';
 
 export async function getStaticPaths() {
   const posts = await getPosts(); // newest first
-  return posts.map((post, i) => ({
-    params: { slug: post.id },
-    props: { post, newer: posts[i - 1], older: posts[i + 1], related: relatedPosts(post, posts) },
-  }));
+  return posts.map((post, i) => {
+    const place = buildForPost(post, posts);
+    // In a build, older and newer are the previous and next step. Otherwise they follow the whole log.
+    const older = place ? place.build.steps[place.index - 1] : posts[i + 1];
+    const newer = place ? place.build.steps[place.index + 1] : posts[i - 1];
+    return {
+      params: { slug: post.id },
+      props: { post, newer, older, related: relatedPosts(post, posts), build: place?.build, step: place?.index },
+    };
+  });
 }
 
 interface Props {
@@ -19,9 +25,12 @@ interface Props {
   newer?: Post;
   older?: Post;
   related: Post[];
+  /** The build this post is a step of, and its position in it (0 is step 1). */
+  build?: Build;
+  step?: number;
 }
 
-const { post, newer, older, related } = Astro.props;
+const { post, newer, older, related, build, step = 0 } = Astro.props;
 const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth === 2);
 ---
@@ -37,6 +46,18 @@ const toc = headings.filter((h) => h.depth === 2);
     <header class="post-head">
       <a href="/log/" class="back label">← Revision log</a>
       <dl class="meta">
+        {
+          build && (
+            <div class="build-cell">
+              <dt class="label">Build</dt>
+              <dd>
+                <a href={tagHref(build.tag)}>
+                  {build.project.name} · Step {step + 1} of {build.steps.length}
+                </a>
+              </dd>
+            </div>
+          )
+        }
         <div><dt class="label">Dwg. no.</dt><dd>LOG-{post.num}</dd></div>
         <div><dt class="label">Rev</dt><dd class="accent">{post.rev}</dd></div>
         <div>
@@ -81,11 +102,20 @@ const toc = headings.filter((h) => h.depth === 2);
     </div>
 
     {
-      related.length > 0 && (
+      build && build.steps.length > 1 ? (
         <section class="related" aria-labelledby="related-title">
-          <h2 id="related-title" class="label">Related</h2>
-          <LogTable posts={related} />
+          <h2 id="related-title" class="label">
+            {build.project.name} · all {build.steps.length} steps
+          </h2>
+          <LogTable posts={build.steps} steps current={post.id} />
         </section>
+      ) : (
+        related.length > 0 && (
+          <section class="related" aria-labelledby="related-title">
+            <h2 id="related-title" class="label">Related</h2>
+            <LogTable posts={related} />
+          </section>
+        )
       )
     }
 
@@ -95,7 +125,7 @@ const toc = headings.filter((h) => h.depth === 2);
         {
           older ? (
             <a href={`/log/${older.id}/`} class="pager-link">
-              <span class="label">← Rev {older.rev}</span>
+              <span class="label">← {build ? `Step ${step}` : `Rev ${older.rev}`}</span>
               <span class="pager-title">{older.data.title}</span>
             </a>
           ) : (
@@ -105,7 +135,7 @@ const toc = headings.filter((h) => h.depth === 2);
         {
           newer && (
             <a href={`/log/${newer.id}/`} class="pager-link next">
-              <span class="label">Rev {newer.rev} →</span>
+              <span class="label">{build ? `Step ${step + 2}` : `Rev ${newer.rev}`} →</span>
               <span class="pager-title">{newer.data.title}</span>
             </a>
           )
@@ -162,6 +192,19 @@ const toc = headings.filter((h) => h.depth === 2);
   }
   .meta dd {
     margin: 0;
+  }
+  /* 44px tap target without changing the cell height */
+  .meta dd a {
+    display: inline-block;
+    margin: -12px 0;
+    padding: 12px 0;
+    border-bottom: 0;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 4px;
+  }
+  .meta dd a:hover {
+    color: var(--accent);
   }
   h1 {
     margin: 0;
@@ -290,6 +333,12 @@ const toc = headings.filter((h) => h.depth === 2);
     .meta > div {
       padding: 8px 12px;
     }
+    /* the build cell takes its own row so the other cells stay on one line */
+    .meta > .build-cell {
+      flex-basis: 100%;
+      border-right: 0;
+      border-bottom: 1px solid rgba(var(--line), var(--l-mid));
+    }
     .pager {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -298,6 +347,22 @@ const toc = headings.filter((h) => h.depth === 2);
     }
     .prose {
       font-size: var(--fs-body);
+    }
+  }
+  /* small phones: tighter cells so number, revision, date and reading time share one row */
+  @media (max-width: 400px) {
+    .meta {
+      font-size: var(--fs-label);
+    }
+    .meta > div {
+      padding: 8px 6px;
+    }
+    .meta > .build-cell {
+      padding: 8px;
+    }
+    .meta dd a {
+      margin: -14px 0;
+      padding: 14px 0;
     }
   }
 </style>

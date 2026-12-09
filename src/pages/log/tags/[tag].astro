@@ -2,13 +2,18 @@
 import Base from '../../../layouts/Base.astro';
 import LogTable from '../../../components/LogTable.astro';
 import TagList from '../../../components/TagList.astro';
-import { allTags, getPosts, type Post } from '../../../lib/posts';
+import { allTags, buildForTag, getPosts, type Build, type Post } from '../../../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
   return allTags(posts).map(({ tag }) => ({
     params: { tag },
-    props: { tag, posts: posts.filter((p) => p.data.tags.includes(tag)), tags: allTags(posts) },
+    props: {
+      tag,
+      posts: posts.filter((p) => p.data.tags.includes(tag)),
+      tags: allTags(posts),
+      build: buildForTag(tag, posts),
+    },
   }));
 }
 
@@ -16,19 +21,72 @@ interface Props {
   tag: string;
   posts: Post[];
   tags: { tag: string; count: number }[];
+  /** Set when the tag belongs to a project. The page is then that project's build page. */
+  build?: Build;
 }
-const { tag, posts, tags } = Astro.props;
+const { tag, posts, tags, build } = Astro.props;
+const count = `${posts.length} ${posts.length === 1 ? 'entry' : 'entries'}`;
+const project = build?.project;
 ---
 
-<Base title={`Posts tagged ${tag}`} description={`Revision log entries tagged ${tag}.`} sheet="LOG">
+<Base
+  title={project ? `${project.name} build log` : `Posts tagged ${tag}`}
+  description={project ? project.summary : `Revision log entries tagged ${tag}.`}
+  sheet="LOG"
+>
   <section class="section tag-page" aria-labelledby="tag-title">
-    <div class="head">
-      <a href="/log/" class="back label">← Revision log</a>
-      <div class="eyebrow">Tag · {posts.length} {posts.length === 1 ? 'entry' : 'entries'}</div>
-      <h1 id="tag-title" class="section-title">{tag}</h1>
+    {
+      build && project ? (
+        <div class="head build">
+          <div class="build-copy">
+            <a href="/log/" class="back label">← Revision log</a>
+            <div class="eyebrow">Build · {count}</div>
+            <h1 id="tag-title" class="section-title">{project.name}</h1>
+            <p class="summary">{project.summary}</p>
+            <dl class="facts">
+              <div>
+                <dt class="label">Status</dt>
+                <dd class="status">● {project.status}</dd>
+              </div>
+              <div>
+                <dt class="label">Stack</dt>
+                <dd>{project.tags.join(', ')}</dd>
+              </div>
+            </dl>
+            {(project.source || project.live) && (
+              <div class="links">
+                {project.source && (
+                  <a href={project.source} class="text-link">
+                    Source on GitHub ↗
+                  </a>
+                )}
+                {project.live && (
+                  <a href={project.live} class="text-link">
+                    Visit site ↗
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
+          {project.image && (
+            <div class="build-media">
+              <img src={project.image} alt={project.imageAlt ?? ''} />
+            </div>
+          )}
+        </div>
+      ) : (
+        <div class="head">
+          <a href="/log/" class="back label">← Revision log</a>
+          <div class="eyebrow">Tag · {count}</div>
+          <h1 id="tag-title" class="section-title">{tag}</h1>
+        </div>
+      )
+    }
+    {build ? <LogTable posts={build.steps} showDescription steps /> : <LogTable posts={posts} showDescription />}
+    <div class="more">
+      <div class="label">All tags</div>
       <TagList tags={tags} current={tag} />
     </div>
-    <LogTable posts={posts} showDescription />
   </section>
 </Base>
 
@@ -53,5 +111,80 @@ const { tag, posts, tags } = Astro.props;
   h1.section-title {
     font-size: var(--fs-page-title);
     overflow-wrap: anywhere;
+  }
+
+  /* build page: project facts beside its image */
+  .head.build {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 24px 8%;
+    align-items: end;
+  }
+  .build-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+  }
+  .summary {
+    margin: 4px 0 0;
+    max-width: 60ch;
+    font-size: var(--fs-prose);
+    color: var(--soft);
+    text-wrap: pretty;
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 40px;
+    margin: 8px 0 0;
+  }
+  .facts > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .facts dd {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: var(--fs-ui);
+  }
+  .status {
+    color: var(--accent);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+  }
+  .build-media {
+    border: 1px solid rgba(var(--line), var(--l-strong));
+  }
+  .build-media img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .more {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 56px;
+  }
+
+  @media (max-width: 960px) {
+    .head.build {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .build-media {
+      max-width: 560px;
+    }
+  }
+  @media (max-width: 760px) {
+    .head {
+      margin-bottom: 28px;
+    }
   }
 </style>

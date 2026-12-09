@@ -350,10 +350,14 @@ svg {
   padding: 22px 0;
   border-bottom: 1px solid rgba(var(--line), var(--l-soft));
 }
-.log-row:hover {
+a.log-row:hover {
   text-decoration: none;
 }
-.log-row:hover .log-title {
+a.log-row:hover .log-title {
+  color: var(--accent);
+}
+/* the entry being read, in a build's step list */
+.log-row[aria-current] .log-read {
   color: var(--accent);
 }
 .log-rev {
