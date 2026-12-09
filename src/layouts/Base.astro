@@ -95,7 +95,7 @@ const ogImage = new URL(image, Astro.site);
     grid-template-columns: repeat(8, minmax(0, 1fr));
     border-bottom: 1px solid rgba(var(--line), var(--l-mid));
     font-family: var(--mono);
-    font-size: 11px;
+    font-size: var(--fs-micro);
     letter-spacing: 0.12em;
     color: var(--muted);
   }
@@ -110,7 +110,6 @@ const ogImage = new URL(image, Astro.site);
   @media (max-width: 760px) {
     .ruler {
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      font-size: 10px;
     }
     .ruler span:nth-child(n + 5) {
       display: none;

@@ -357,6 +357,7 @@ const figures = source.map((f) => ({
   .callout {
     fill: var(--accent);
     font-family: var(--mono);
+    /* drawing units inside the SVG viewBox, not page pixels, so not on the type scale */
     font-size: 13px;
   }
   /* Drafting load: outlines draw in on the assembled part, the part explodes, then leaders draw. */
