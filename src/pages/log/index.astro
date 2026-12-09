@@ -7,7 +7,7 @@ import { allTags, getPosts } from '../../lib/posts';
 const posts = await getPosts();
 ---
 
-<Base title="Revision log" description="Notes, write-ups and lessons from building things." sheet="LOG">
+<Base title="Revision log" description="Build notes and project updates." sheet="LOG">
   <section class="section log-page" aria-labelledby="log-title">
     <div class="head">
       <div>
@@ -32,6 +32,11 @@ const posts = await getPosts();
     justify-content: space-between;
     gap: 24px;
     margin-bottom: 48px;
+  }
+  /* keep the RSS link on one line beside the tags */
+  .head .text-link {
+    flex-shrink: 0;
+    white-space: nowrap;
   }
   h1.section-title {
     font-size: var(--fs-page-title);

@@ -2,7 +2,8 @@
 import { tagHref } from '../lib/posts';
 
 interface Props {
-  tags: { tag: string; count: number }[];
+  /** `count` is the number of posts with the tag. Leave it out to show the tag alone. */
+  tags: { tag: string; count?: number }[];
   /** The tag whose page this is, shown as selected. */
   current?: string;
 }
@@ -15,7 +16,8 @@ const { tags, current } = Astro.props;
       {tags.map(({ tag, count }) => (
         <li>
           <a href={tagHref(tag)} aria-current={tag === current ? 'page' : undefined}>
-            {tag} <span class="count">{count}</span>
+            {tag}
+            {count !== undefined && <span class="count"> {count}</span>}
           </a>
         </li>
       ))}
@@ -27,7 +29,8 @@ const { tags, current } = Astro.props;
   .tag-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    /* rows sit 16px apart so the 45px tap areas below don't overlap */
+    gap: 16px 8px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -35,9 +38,25 @@ const { tags, current } = Astro.props;
     font-size: var(--fs-label);
   }
   a {
+    position: relative;
     display: block;
     padding: 4px 8px;
     border: 1px solid rgba(var(--line), var(--l-mid));
+    transition:
+      color 150ms ease,
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+  /* 45px tap target without changing the 29px box */
+  a::after {
+    content: '';
+    position: absolute;
+    inset: -9px 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    a {
+      transition: none;
+    }
   }
   a:hover {
     text-decoration: none;
