@@ -17,7 +17,7 @@ colors:
 typography:
   display:
     fontFamily: "'Big Shoulders Display', 'Arial Narrow', sans-serif"
-    fontSize: "clamp(92px, 13vw, 188px)"
+    fontSize: "clamp(92px, min(13vw, 16vh), 188px)"
     fontWeight: 900
     lineHeight: 0.84
     letterSpacing: "-0.01em"
@@ -183,7 +183,7 @@ Two palettes with the same roles: pale blue on navy for the blueprint, navy on c
 Every font size is a role token (`--fs-*` in `src/styles/global.css`). Styles use the token, never a literal size.
 
 Display face, uppercase:
-- **Display** (`--fs-display`, 900, clamp(92px, 13vw, 188px), line-height 0.84): the home page headline only.
+- **Display** (`--fs-display`, 900, clamp(92px, min(13vw, 16vh), 188px), line-height 0.84): the home page headline only. It also shrinks on short windows so the lede, latest entry and buttons stay on the first screen.
 - **Display small** (`--fs-display-sm`, 900, clamp(60px, 10vw, 148px)): the contact heading.
 - **Page title** (`--fs-page-title`, 900, clamp(52px, 8vw, 112px), line-height 0.9): post titles (22ch maximum width), the log page title and tag page titles.
 - **Headline** (`--fs-headline`, 800, clamp(56px, 7vw, 88px), line-height 0.9): section titles.
@@ -218,7 +218,7 @@ The body background is a two-level grid drawn from the same line color: minor li
 
 Content sits inside the frame with a horizontal `gutter` and no maximum width on the frame itself. Sections are full-width bands with `section` vertical padding and a 1px mid-weight rule between them.
 
-- **Hero:** two columns, 7fr copy and 5fr figure, 24px gap. One column at 960px and below, with the figure capped at 440px and centered.
+- **Hero:** two columns, 7fr copy and 5fr figure, 24px gap. Under the lede, the latest entry link and the two buttons share a row when the column is wide enough and stack otherwise. Top padding and the gaps in the copy column shrink with window height. One column at 960px and below, with the figure capped at 440px and centered.
 - **Project cards:** three columns with a 32px gap. Two columns at 1100px and below, where an odd last card spans the row with media and text side by side. One column at 760px and below with a 28px gap.
 - **Spec sheet:** 5fr copy and 6fr table. One column at 960px and below.
 - **Post page:** a 220px sticky section list and a prose column, 56px gap. Without a section list the prose is centered.
