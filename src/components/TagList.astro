@@ -6,13 +6,15 @@ interface Props {
   tags: { tag: string; count?: number }[];
   /** The tag whose page this is, shown as selected. */
   current?: string;
+  /** Accessible name for the list. */
+  label?: string;
 }
-const { tags, current } = Astro.props;
+const { tags, current, label = 'Tags' } = Astro.props;
 ---
 
 {
   tags.length > 0 && (
-    <ul class="tag-list" aria-label="Tags">
+    <ul class="tag-list" aria-label={label}>
       {tags.map(({ tag, count }) => (
         <li>
           <a href={tagHref(tag)} aria-current={tag === current ? 'page' : undefined}>
