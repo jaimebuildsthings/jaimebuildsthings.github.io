@@ -37,7 +37,7 @@ A working software engineer documenting hardware and software builds, step by st
 - Posts carry photos, measurements and raw data files from the build.
 - Revision letters, drawing numbers (LOG-001 …) and reading time are worked out automatically from publish order and length.
 - The home page shows the hero, the project cards, the spec sheet, the latest four log entries and contact details. `/log/` lists every entry, and tags have their own pages.
-- A build is a project plus the posts tagged with its tag, in date order. The tag page for a project's tag is its build page: the project's summary, status, stack and source link, then its posts as numbered steps, oldest first. A post in a build shows "Step n of N", links to the build page, and its previous and next links stay within the build.
+- A build is a project plus the posts tagged with its tag, in date order. The tag page for a project's tag is its build page: the project's summary, status, stack and source link, then its posts as numbered steps, oldest first. A post in a build shows "Step n of N", its back link goes to the build page, and its previous and next links (at the top and the bottom of the post) stay within the build. A build's only post says so, and its previous and next links follow the whole log.
 - Readers can subscribe at `/rss.xml`.
 - Source for the projects lives on GitHub under `jaimebuildsthings`.
 
