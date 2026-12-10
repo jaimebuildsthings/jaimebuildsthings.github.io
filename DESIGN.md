@@ -268,7 +268,7 @@ Rectangular outline boxes with a mono uppercase label.
 - **Border:** 1px strong-weight.
 - **Structure:** a label strip across the top with the part number on the left and an accent status on the right, then a 16:10 image in a mid-weight frame with a 16px margin, then the body.
 - **Internal Padding:** 12px by 16px in the strip, 8px 24px 24px in the body, 14px between body items.
-- **Image behavior:** on devices with hover, images rest in greyscale under the theme tint. Hovering or focusing the card brings the image to full color over 0.45s and snaps 12px accent registration marks onto the four corners over 0.3s. Touch devices show full color. Reduced motion removes the transitions. The image links to the same place as the card title.
+- **Image behavior:** on devices with hover, images rest in greyscale under the theme tint. Hovering or focusing the card brings the image to full color over 0.45s and snaps 12px accent registration marks onto the four corners over 0.3s. Touch devices show full color. Reduced motion removes the transitions. The image links to the same place as the card title. The project image on a build page rests under the same tint and shows full color under the pointer.
 
 ### Navigation
 - **Style:** mono 14px uppercase at 0.1em. Each item has a two-digit number in the muted color before its label.
@@ -287,7 +287,7 @@ A measured line under a section heading: a 1.5px bar with a tick at each end and
 A list of posts styled as a revision table: a strong rule on top, a label header row, and one row per post with the revision letter in accent mono, the date and reading time in muted mono, and the title at 20px to 22px weight 500 with the description below in the soft color. Hovering a row turns the title accent.
 
 ### Build page
-A tag page whose tag belongs to a project. The head has the project name as the page title, its summary, a status and stack fact list in mono, text links to the source and live site, and the project image in a strong-weight frame beside it (below it at 960px and below). On hover devices the image rests as a blue print like the home cards and shows full color under the pointer. The log table under it lists the build's posts oldest first, with a step number (01, 02 …) in the accent in place of the revision letter. On a post, the same step table replaces the related list; the row for the post being read is not a link and says "This entry" in the accent.
+A tag page whose tag belongs to a project. The head has the project name as the page title, its summary, a status and stack fact list in mono, text links to the source and live site, and the project image in a strong-weight frame beside it (below it at 960px and below). The log table under it lists the build's posts oldest first, with a step number (01, 02 …) in the accent in place of the revision letter. On a post, the same step table replaces the related list; the row for the post being read is not a link and says "This entry" in the accent.
 
 ### Post meta strip
 A row of boxed cells under a post title (build and step when the post belongs to a build, drawing number, revision, date, reading time), each with an 11px label over a 14px mono value, in a strong-weight frame with mid-weight dividers.
