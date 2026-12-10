@@ -21,7 +21,7 @@ const cards = projects.map((p) => {
 // Spec sheet rows
 const spec = [
   ['Role', 'Full-stack engineer, frontend focus'],
-  ['Currently', 'Senior Software Engineer II @ Bestow'],
+  ['Currently', 'Senior Software Engineer II @ Bestow. Lead UI engineer, implementations team'],
   ['Based in', 'Dallas, TX'],
   ['Languages', 'TypeScript, JavaScript, HTML/CSS, SQL, Python, Go, Rust'],
   ['Tooling', 'React, React Router (Remix), Next.js, Node, Postgres, Supabase, Vite, Playwright, Claude Code, ESP32'],
@@ -137,7 +137,8 @@ const spec = [
       <Dim value={`${spec.length} rows`}>
         <h2 id="spec-title" class="section-title">Spec sheet</h2>
       </Dim>
-      <p>I’m a senior engineer at Bestow in Dallas. I work across the stack, mostly on the frontend, in TypeScript and React. Outside of work I race autocross, ride mountain bikes and fix things around the house. I also build side projects: web tools, open hardware, and things for my car.</p>
+      <p>I’m a senior engineer at Bestow in Dallas, where I help build its end-to-end life insurance platform. I’m the lead UI engineer on the implementations team. We support partner growth and expand what the platform can do.</p>
+      <p>Outside of work I race autocross, ride mountain bikes and fix things around the house. The <a href="#work">projects</a> on this page are what I build in that time.</p>
     </div>
     <table class="bom">
       <caption class="label">Bill of materials — {SITE.author}</caption>
@@ -160,6 +161,7 @@ const spec = [
     <h2 id="contact-title">Contact</h2>
     <div class="contact-links">
       <a href={`mailto:${SITE.email}`} class="email">{SITE.email}</a>
+      <a href={SITE.linkedin}>{SITE.linkedinLabel} ↗</a>
       <a href={SITE.github}>{SITE.githubLabel} ↗</a>
     </div>
   </section>
@@ -428,6 +430,15 @@ const spec = [
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     gap: 24px 8%;
     align-items: start;
+  }
+  .spec-copy p a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 3px;
+  }
+  .spec-copy p + p {
+    margin-top: 16px;
   }
   .spec-copy p {
     margin: 24px 0 0;

@@ -7,6 +7,8 @@ export const SITE = {
   url: 'https://jaimebuildsthings.dev',
   github: 'https://github.com/jaimebuildsthings',
   githubLabel: 'github.com/jaimebuildsthings',
+  linkedin: 'https://www.linkedin.com/in/jaime-lizholguin',
+  linkedinLabel: 'linkedin.com/in/jaime-lizholguin',
   email: 'hello@jaimebuildsthings.dev',
   // Cloudflare Web Analytics token. The beacon only loads when this is set.
   cfAnalyticsToken: '',
