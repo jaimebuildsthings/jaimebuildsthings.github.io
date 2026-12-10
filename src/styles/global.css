@@ -439,6 +439,19 @@ a.log-row:hover .log-title {
 .prose ol {
   margin-bottom: 0;
 }
+/* Running text is capped at about 75 characters a line. Figures, code and tables keep the full
+   72ch column. (`ch` is the width of "0", which is wider than the average letter.) */
+.prose > p,
+.prose > ul,
+.prose > ol,
+.prose > blockquote {
+  max-width: 58ch;
+}
+.prose p,
+.prose li,
+.prose figcaption {
+  text-wrap: pretty;
+}
 .prose h2,
 .prose h3 {
   margin: 56px 0 0;
@@ -531,6 +544,7 @@ a.log-row:hover .log-title {
   gap: 10px;
 }
 .prose figcaption {
+  max-width: 70ch;
   font-family: var(--mono);
   font-size: var(--fs-ui);
   line-height: 1.5;

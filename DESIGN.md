@@ -192,7 +192,7 @@ Display face, uppercase:
 Sans face:
 - **Subhead** (`--fs-subhead`, 500 to 600, clamp(20px, 16px + 0.8vw, 22px)): log entry titles, `h3` in prose, the 404 message.
 - **Lede** (`--fs-lede`, clamp(18px, 1.6vw, 21px)): the hero lede and post descriptions.
-- **Prose** (`--fs-prose`, 18px, line-height 1.7, 72ch maximum width): post text, the spec sheet paragraph, intros. Post text drops to Body at 600px and below.
+- **Prose** (`--fs-prose`, 18px, line-height 1.7, 72ch maximum column, with running text capped at 58ch, about 75 characters a line): post text, the spec sheet paragraph, intros. Post text drops to Body at 600px and below.
 - **Body** (`--fs-body`, 17px, line-height 1.55): the page default.
 - **Small** (`--fs-small`, 16px): card summaries, post descriptions in the log table, tables.
 
@@ -268,7 +268,7 @@ Rectangular outline boxes with a mono uppercase label.
 - **Border:** 1px strong-weight.
 - **Structure:** a label strip across the top with the part number on the left and an accent status on the right, then a 16:10 image in a mid-weight frame with a 16px margin, then the body.
 - **Internal Padding:** 12px by 16px in the strip, 8px 24px 24px in the body, 14px between body items.
-- **Image behavior:** on devices with hover, images rest in greyscale under the theme tint. Hovering or focusing the card brings the image to full color over 0.45s and snaps 12px accent registration marks onto the four corners over 0.3s. Touch devices show full color. Reduced motion removes the transitions. The image links to the same place as the card title.
+- **Image behavior:** on devices with hover, images rest in greyscale under the theme tint. Hovering or focusing the card brings the image to full color over 0.45s and snaps 12px accent registration marks onto the four corners over 0.3s. Touch devices show full color. Reduced motion removes the transitions. The image links to the same place as the card title. The project image on a build page rests under the same tint and shows full color under the pointer.
 
 ### Navigation
 - **Style:** mono 14px uppercase at 0.1em. Each item has a two-digit number in the muted color before its label.
