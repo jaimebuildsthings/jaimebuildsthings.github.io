@@ -162,7 +162,9 @@ const toc = headings.filter((h) => h.depth === 2);
   }
   .back {
     align-self: flex-start;
-    padding: 10px 0;
+    /* 44px tap target without moving the rows around it */
+    padding: 13px 0;
+    margin: -3px 0;
   }
   .back:hover {
     color: var(--accent);
