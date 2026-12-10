@@ -403,6 +403,12 @@ const spec = [
     text-transform: uppercase;
     overflow-wrap: anywhere;
   }
+  /* 44px tap target on the title link without changing the card's spacing */
+  .card-body h3 a {
+    display: block;
+    padding: 6px 0;
+    margin: -6px 0;
+  }
   .card-body h3 a:hover {
     color: var(--accent);
     text-decoration: none;
