@@ -10,9 +10,11 @@ export async function getStaticPaths() {
   const posts = await getPosts(); // newest first
   return posts.map((post, i) => {
     const place = buildForPost(post, posts);
-    // In a build, older and newer are the previous and next step. Otherwise they follow the whole log.
-    const older = place ? place.build.steps[place.index - 1] : posts[i + 1];
-    const newer = place ? place.build.steps[place.index + 1] : posts[i - 1];
+    // In a build with more than one step, older and newer are the previous and next step.
+    // Otherwise, and for a build's only step, they follow the whole log.
+    const stepped = place !== undefined && place.build.steps.length > 1;
+    const older = stepped ? place.build.steps[place.index - 1] : posts[i + 1];
+    const newer = stepped ? place.build.steps[place.index + 1] : posts[i - 1];
     return {
       params: { slug: post.id },
       props: { post, newer, older, related: relatedPosts(post, posts), build: place?.build, step: place?.index },
@@ -33,6 +35,8 @@ interface Props {
 const { post, newer, older, related, build, step = 0 } = Astro.props;
 const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth === 2);
+/** True when the pager and step links move through the build, not the whole log. */
+const stepped = build !== undefined && build.steps.length > 1;
 ---
 
 <Base
@@ -44,7 +48,35 @@ const toc = headings.filter((h) => h.depth === 2);
 >
   <article class="post">
     <header class="post-head">
-      <a href="/log/" class="back label">← Revision log</a>
+      <div class="top">
+        {
+          build ? (
+            <a href={tagHref(build.tag)} class="back label">
+              ← {build.project.name} build
+            </a>
+          ) : (
+            <a href="/log/" class="back label">
+              ← Revision log
+            </a>
+          )
+        }
+        {
+          stepped && (
+            <nav class="step-links" aria-label="Build steps">
+              {older && (
+                <a href={`/log/${older.id}/`} class="back label" rel="prev" title={older.data.title}>
+                  ← Step {step}
+                </a>
+              )}
+              {newer && (
+                <a href={`/log/${newer.id}/`} class="back label" rel="next" title={newer.data.title}>
+                  Step {step + 2} →
+                </a>
+              )}
+            </nav>
+          )
+        }
+      </div>
       <dl class="meta">
         {
           build && (
@@ -52,7 +84,7 @@ const toc = headings.filter((h) => h.depth === 2);
               <dt class="label">Build</dt>
               <dd>
                 <a href={tagHref(build.tag)}>
-                  {build.project.name} · Step {step + 1} of {build.steps.length}
+                  {build.project.name} · {stepped ? `Step ${step + 1} of ${build.steps.length}` : 'Only step so far'}
                 </a>
               </dd>
             </div>
@@ -102,13 +134,18 @@ const toc = headings.filter((h) => h.depth === 2);
     </div>
 
     {
-      build && build.steps.length > 1 ? (
+      build && stepped ? (
         <section class="related" aria-labelledby="related-title">
           <h2 id="related-title" class="label">
             {build.project.name} · all {build.steps.length} steps
           </h2>
           <LogTable posts={build.steps} steps current={post.id} />
         </section>
+      ) : build ? (
+        <p class="only-step">
+          This is the only {build.project.name} step so far. New steps are added to the{' '}
+          <a href={tagHref(build.tag)}>{build.project.name} build page</a> and the <a href="/rss.xml">RSS feed</a>.
+        </p>
       ) : (
         related.length > 0 && (
           <section class="related" aria-labelledby="related-title">
@@ -125,7 +162,7 @@ const toc = headings.filter((h) => h.depth === 2);
         {
           older ? (
             <a href={`/log/${older.id}/`} class="pager-link">
-              <span class="label">← {build ? `Step ${step}` : `Rev ${older.rev}`}</span>
+              <span class="label">← {stepped ? `Step ${step}` : `Rev ${older.rev}`}</span>
               <span class="pager-title">{older.data.title}</span>
             </a>
           ) : (
@@ -135,7 +172,7 @@ const toc = headings.filter((h) => h.depth === 2);
         {
           newer && (
             <a href={`/log/${newer.id}/`} class="pager-link next">
-              <span class="label">{build ? `Step ${step + 2}` : `Rev ${newer.rev}`} →</span>
+              <span class="label">{stepped ? `Step ${step + 2}` : `Rev ${newer.rev}`} →</span>
               <span class="pager-title">{newer.data.title}</span>
             </a>
           )
@@ -160,11 +197,21 @@ const toc = headings.filter((h) => h.depth === 2);
     margin-bottom: 48px;
     border-bottom: 1px solid rgba(var(--line), var(--l-mid));
   }
-  .back {
-    align-self: flex-start;
-    /* 44px tap target without moving the rows around it */
-    padding: 13px 0;
+  /* back link on the left, previous and next step on the right */
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 24px;
+    /* the links are 44px tap targets; pull the row back to its old height */
     margin: -3px 0;
+  }
+  .step-links {
+    display: flex;
+    gap: 24px;
+  }
+  .back {
+    padding: 13px 0;
   }
   .back:hover {
     color: var(--accent);
@@ -233,6 +280,17 @@ const toc = headings.filter((h) => h.depth === 2);
   }
   .related h2 {
     margin: 0;
+  }
+  .only-step {
+    margin: 72px 0 0;
+    max-width: 60ch;
+    color: var(--soft);
+  }
+  .only-step a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 3px;
   }
 
   .post-grid {
