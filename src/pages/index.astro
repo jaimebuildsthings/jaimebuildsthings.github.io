@@ -36,19 +36,21 @@ const spec = [
       <div class="dim"><span>Dwg. no. JBT-001 · Full-stack engineer</span></div>
       <h1 id="hero-title">Jaime<br />builds<br /><span class="accent">things.</span></h1>
       <p class="lede">Full-stack engineer with a frontend focus, mostly TypeScript and React. Outside of work I build hardware and software projects. I post the build steps so other people can build them too.</p>
-      {
-        newest && (
-          <a class="latest" href={`/log/${newest.id}/`}>
-            <span class="label">
-              Latest entry · Rev {newest.rev} · <time datetime={newest.data.date.toISOString()}>{isoDate(newest.data.date)}</time>
-            </span>
-            <span class="latest-title">{newest.data.title} →</span>
-          </a>
-        )
-      }
-      <div class="cta">
-        <a href="#work" class="btn btn-primary">Projects →</a>
-        <a href="#contact" class="btn">Contact</a>
+      <div class="hero-actions">
+        {
+          newest && (
+            <a class="latest" href={`/log/${newest.id}/`}>
+              <span class="label">
+                Latest entry · Rev {newest.rev} · <time datetime={newest.data.date.toISOString()}>{isoDate(newest.data.date)}</time>
+              </span>
+              <span class="latest-title">{newest.data.title} →</span>
+            </a>
+          )
+        }
+        <div class="cta">
+          <a href="#work" class="btn btn-primary">Projects →</a>
+          <a href="#contact" class="btn">Contact</a>
+        </div>
       </div>
     </div>
     <div class="hero-fig">
@@ -176,14 +178,22 @@ const spec = [
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     gap: 24px;
     align-items: center;
-    padding: clamp(40px, 6vw, 72px) var(--gutter) clamp(56px, 7vw, 88px);
+    /* top padding and gaps also shrink with window height, so the buttons stay on the first screen */
+    padding: clamp(32px, min(6vw, 5vh), 72px) var(--gutter) clamp(56px, 7vw, 88px);
     border-bottom: 1px solid rgba(var(--line), var(--l-mid));
   }
   .hero-copy {
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: clamp(16px, 2.6vh, 32px);
     min-width: 0;
+  }
+  /* latest entry and buttons share a row when there is room */
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px 32px;
   }
   h1 {
     margin: 0;
@@ -209,6 +219,8 @@ const spec = [
     display: flex;
     flex-direction: column;
     gap: 6px;
+    flex: 1 1 300px;
+    min-width: 0;
     max-width: 600px;
     padding: 14px 0;
     border-top: 1px solid rgba(var(--line), var(--l-soft));
@@ -547,6 +559,14 @@ const spec = [
     }
     .hero-copy {
       gap: 24px;
+    }
+    .hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 24px;
+    }
+    .latest {
+      flex: none;
     }
     .cta {
       flex-direction: column;
