@@ -1,6 +1,7 @@
 // Featured builds on the homepage.
 // `tag`, `notes`, `source` and `live` are optional; a link only renders when it is set.
-// `tag` is the post tag for the build: the card links to that tag's page and shows its entry count.
+// `tag` is the post tag for the build: posts with it are the build's steps, that tag's page is the
+// build page, and the card links to it and shows its entry count.
 export interface Project {
   name: string;
   status: string;
