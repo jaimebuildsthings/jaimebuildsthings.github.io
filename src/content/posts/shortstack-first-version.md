@@ -33,6 +33,11 @@ From the top, those lines:
 
 `com.apple.Safari` is the app's bundle identifier. To find another app's, run `osascript -e 'id of app "Safari"'` with that app's name.
 
+<figure>
+  <img src="/images/log/shortstack-first-version/cascade.webp" alt="Five windows cascaded on one display, each a little lower and to the right, with Safari in front" width="1800" height="1135" />
+  <figcaption>Five windows after a cascade.</figcaption>
+</figure>
+
 ## Why it's two apps
 
 Moving another app's windows needs a permission that covers a lot more than moving windows. On macOS 27.3 you can approve control of the whole Mac, or add apps one at a time. I wanted that permission to go to as little code as possible, so there are two apps:
@@ -41,6 +46,11 @@ Moving another app's windows needs a permission that covers a lot more than movi
 - **Shortstack** has the permission. It starts when a shortcut moves a window or brings one to the front, runs for a moment and quits.
 
 Neither one uses the network, and Shortstack never reads window titles or contents.
+
+<figure>
+  <img src="/images/log/shortstack-first-version/app-access.webp" alt="A macOS panel listing the apps Shortstack accessed: Rex, Safari, Zed and System Settings, each with a time" width="370" height="218" />
+  <figcaption>macOS shows which apps Shortstack accessed, and when.</figcaption>
+</figure>
 
 The approval belongs to the exact build, so after a rebuild you have to remove the old entry in System Settings and add the app again. The install script only rebuilds an app when its source or icon has changed.
 
