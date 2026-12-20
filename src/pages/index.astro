@@ -556,6 +556,10 @@ const spec = [
     .card:last-child:nth-child(odd) .card-body {
       padding-top: 16px;
     }
+    /* no image: the text takes the whole row */
+    .card:last-child:nth-child(odd) .card-strip + .card-body {
+      grid-column: 1 / -1;
+    }
   }
   @media (max-width: 960px) {
     .hero {

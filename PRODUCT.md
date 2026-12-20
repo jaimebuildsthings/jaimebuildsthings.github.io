@@ -58,8 +58,8 @@ A working software engineer documenting hardware and software builds, step by st
 
 ## Evidence on Hand
 
-- Three projects with images, summaries, stacks and links in `src/data/projects.ts`.
-- Eight log posts in `src/content/posts/`, with photos under `public/images/log/` and raw test data under `public/images/log/corner-scales-desk-test/data/`.
+- Five projects with images, summaries, stacks and links in `src/data/projects.ts`.
+- Ten log posts in `src/content/posts/`, with photos under `public/images/log/` and raw test data under `public/images/log/corner-scales-desk-test/data/`.
 - The spec sheet rows in `src/pages/index.astro`: role, employer, location, languages, tooling and off-hours interests.
 - No testimonials, user counts, press or case studies exist. Future work must not invent them.
 
