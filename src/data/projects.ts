@@ -48,4 +48,26 @@ export const projects: Project[] = [
     image: '/images/pit-pyro.webp',
     imageAlt: 'Cutaway render of the pistol-grip enclosure with the camera, screen, board and battery in place',
   },
+  {
+    name: 'playpen',
+    status: 'In progress',
+    summary:
+      'Runs a coding agent in a locked-down container on one git repo. Common secret files like .env are hidden from it, and it can only reach the model provider you pick unless you allow more.',
+    tags: ['Rust', 'Podman', 'FUSE'],
+    tag: 'playpen',
+    source: 'https://github.com/jaimebuildsthings/playpen',
+    image: '/images/playpen.webp',
+    imageAlt: 'Playpen icon: a small green robot peeking over an orange wall',
+  },
+  {
+    name: 'shortstack',
+    status: 'Released',
+    summary:
+      'Keyboard shortcuts and window management for macOS. Two small apps, compiled on your Mac by the install script.',
+    tags: ['Swift', 'macOS', 'Homebrew'],
+    tag: 'shortstack',
+    source: 'https://github.com/jaimebuildsthings/shortstack',
+    image: '/images/shortstack.webp',
+    imageAlt: 'Shortstack icon: three cascaded windows on an orange square',
+  },
 ];
