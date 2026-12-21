@@ -103,6 +103,7 @@ const isCurrent = (href: string) => href === '/log/' && path.startsWith('/log');
     font-size: var(--fs-ui);
     letter-spacing: 0.1em;
     text-transform: uppercase;
+    white-space: nowrap;
   }
   .nav-desktop > a:not(.btn) {
     padding: 14px 14px;
@@ -161,7 +162,8 @@ const isCurrent = (href: string) => href === '/log/' && path.startsWith('/log');
     padding: 16px var(--gutter);
     border-top: 1px solid rgba(var(--line), var(--l-soft));
   }
-  @media (max-width: 960px) {
+  /* the full nav needs about 1150px on one line; below that the menu button takes over */
+  @media (max-width: 1180px) {
     .nav-desktop {
       display: none;
     }

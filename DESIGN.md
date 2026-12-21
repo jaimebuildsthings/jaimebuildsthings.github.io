@@ -224,9 +224,9 @@ Content sits inside the frame with a horizontal `gutter` and no maximum width on
 - **Post page:** a 220px sticky section list and a prose column, 56px gap. Without a section list the prose is centered.
 - **Log table:** four columns (96px, 160px, flexible, 120px). At 760px and below the header row is hidden and each row becomes two lines: revision, date and reading time, then the title.
 - **Column ruler:** eight numbered cells, four at 760px and below.
-- **Header:** 88px tall with inline navigation. At 960px and below it is 64px tall with a menu button, and the navigation opens as a full-width panel under the header.
+- **Header:** 88px tall with inline navigation. At 1180px and below it is 64px tall with a menu button, and the navigation opens as a full-width panel under the header.
 
-Breakpoints in use: 1100px, 960px, 760px, 600px and 360px. At 360px the logo mark is hidden so the site name fits.
+Breakpoints in use: 1180px (header only), 1100px, 960px, 760px, 600px and 360px. At 360px the logo mark is hidden so the site name fits.
 
 ## Elevation & Depth
 
@@ -273,12 +273,12 @@ Rectangular outline boxes with a mono uppercase label.
 ### Navigation
 - **Style:** mono 14px uppercase at 0.1em. Each item has a two-digit number in the muted color before its label.
 - **States:** hover underlines. The current page is in the accent color.
-- **Brand:** the logo mark in an accent stroke and the site name in mono 14px (12px at 960px and below), with `.dev` in the accent.
+- **Brand:** the logo mark in an accent stroke and the site name in mono 14px (12px at 1180px and below), with `.dev` in the accent.
 - **Mobile:** a 48px menu button opens a panel under the header with one full-width row per item, separated by soft rules. Picking an in-page link closes it.
 - **Theme toggle:** a 48px icon button that shows the icon for the theme it switches to. Hover turns it accent.
 
 ### Sheet frame, ruler and title block
-The frame is the 1.5px border around every page. The ruler is a row of numbered cells in mono 11px under the top edge. The title block is the footer: a six-cell grid (project, drawn by, sheet, rev, feed, year) in mono 14px, each cell with an 11px label above its value and a mid-weight rule between cells. The revision letter is in the accent. At 960px and below it becomes a two-column grid.
+The frame is the 1.5px border around every page. The ruler is a row of numbered cells in mono 11px under the top edge. The title block is the footer: a six-cell grid (project, drawn by, sheet, site rev, feed, year) in mono 14px, each cell with an 11px label above its value and a mid-weight rule between cells. The site rev is the newest post's revision letter, in the accent; it is labelled "Site rev" so it does not read as the revision of the post on the sheet. Navigation labels use the same names as the headings they lead to (Projects, Revision log, Spec sheet, Contact). At 960px and below it becomes a two-column grid.
 
 ### Dimension line
 A measured line under a section heading: a 1.5px bar with a tick at each end and a small mono accent value sitting on the bar (for example "3 items"). When the heading scrolls into view the eyebrow types in, then the left tick, bar, right tick and value draw in order. A second form (`.dim`) puts a label between two bars, used above the hero headline.
