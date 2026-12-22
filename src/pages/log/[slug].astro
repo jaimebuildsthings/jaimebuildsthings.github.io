@@ -83,8 +83,11 @@ const toc = headings.filter((h) => h.depth === 2);
       {
         toc.length > 1 && (
           <nav class="toc" aria-label="Sections">
-            <div class="label">Sections</div>
-            <ol>
+            <details open>
+              <summary class="label">
+                Sections <span class="toc-count">· {toc.length}</span>
+              </summary>
+              <ol>
               {toc.map((h, i) => (
                 <li>
                   <a href={`#${h.slug}`}>
@@ -92,7 +95,12 @@ const toc = headings.filter((h) => h.depth === 2);
                   </a>
                 </li>
               ))}
-            </ol>
+              </ol>
+            </details>
+            {/* Open without JavaScript. Where the list sits above the text (960px and below), start it closed. */}
+            <script is:inline>
+              if (matchMedia('(max-width: 960px)').matches) document.currentScript.previousElementSibling.open = false;
+            </script>
           </nav>
         )
       }
@@ -252,6 +260,17 @@ const toc = headings.filter((h) => h.depth === 2);
     top: 24px;
     font-size: var(--fs-ui);
   }
+  /* beside the text the list is always open and the summary is a plain label */
+  .toc summary {
+    list-style: none;
+    pointer-events: none;
+  }
+  .toc summary::-webkit-details-marker {
+    display: none;
+  }
+  .toc-count {
+    display: none;
+  }
   .toc ol {
     margin: 12px 0 0;
     padding: 0;
@@ -329,6 +348,40 @@ const toc = headings.filter((h) => h.depth === 2);
     }
     .toc {
       position: static;
+    }
+    /* above the text the list is a closed disclosure, so the post starts sooner */
+    .toc summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid rgba(var(--line), var(--l-mid));
+      pointer-events: auto;
+      cursor: pointer;
+    }
+    .toc summary::after {
+      content: '+';
+      font-size: var(--fs-ui);
+      color: var(--accent);
+    }
+    .toc details[open] summary::after {
+      content: '−';
+    }
+    @media (hover: hover) {
+      .toc summary:hover {
+        border-color: var(--accent);
+      }
+    }
+    .toc-count {
+      display: inline;
+    }
+    .toc summary > :first-child {
+      margin-right: auto;
+      padding-left: 0.6em;
+    }
+    .toc a {
+      padding: 12px 0 12px 14px;
     }
   }
   @media (max-width: 600px) {
