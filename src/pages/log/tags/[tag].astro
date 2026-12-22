@@ -71,6 +71,7 @@ const project = build?.project;
           {project.image && (
             <div class="build-media">
               <img src={project.image} alt={project.imageAlt ?? ''} />
+              <span class="tint" aria-hidden="true" />
             </div>
           )}
         </div>
@@ -160,7 +161,40 @@ const project = build?.project;
     gap: 8px 32px;
   }
   .build-media {
+    position: relative;
+    overflow: hidden;
     border: 1px solid rgba(var(--line), var(--l-strong));
+  }
+  /* Same rest state as the home cards: a blue print until the pointer is on it. Touch screens
+     keep full color. */
+  .tint {
+    position: absolute;
+    inset: 0;
+    background: var(--tint);
+    mix-blend-mode: var(--tint-blend);
+    opacity: 0;
+  }
+  @media (hover: hover) {
+    .build-media img {
+      filter: grayscale(1) contrast(1.1);
+      transition: filter 0.25s ease;
+    }
+    .tint {
+      opacity: 1;
+      transition: opacity 0.25s ease;
+    }
+    .build-media:hover img {
+      filter: none;
+    }
+    .build-media:hover .tint {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .build-media img,
+    .tint {
+      transition: none;
+    }
   }
   .build-media img {
     display: block;
