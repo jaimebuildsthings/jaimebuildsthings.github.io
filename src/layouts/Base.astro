@@ -9,6 +9,7 @@ import '@fontsource/ibm-plex-mono/400';
 import '@fontsource/ibm-plex-mono/500';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
+import Snow from '../components/Snow.astro';
 import TitleBlock from '../components/TitleBlock.astro';
 import { SITE } from '../site.config';
 
@@ -74,6 +75,7 @@ const ogImage = new URL(image, Astro.site);
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <Snow />
     <div class="sheet">
       <div class="frame">
         <div class="ruler" aria-hidden="true">

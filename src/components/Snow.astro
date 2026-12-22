@@ -1,0 +1,193 @@
+---
+// Seasonal snowfall, 1 to 26 December: drafted flakes in the line color fall over the sheet.
+// It does not run with reduced motion. The header buttons (.snow-toggle) pause it, and the choice is saved.
+---
+
+<canvas class="snow" aria-hidden="true"></canvas>
+
+<script>
+  const now = new Date();
+  const inSeason = now.getMonth() === 11 && now.getDate() <= 26;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canvas = document.querySelector<HTMLCanvasElement>('canvas.snow');
+  const ctx = canvas?.getContext('2d');
+
+  if (inSeason && !reduced && canvas && ctx) {
+    const root = document.documentElement;
+    const TAU = Math.PI * 2;
+
+    // Three flakes at unit radius: plain six arms, arms with branches, arms round a hexagon.
+    const arms = (p: Path2D, from = 0) => {
+      for (let i = 0; i < 6; i++) {
+        const a = (i * TAU) / 6;
+        p.moveTo(Math.cos(a) * from, Math.sin(a) * from);
+        p.lineTo(Math.cos(a), Math.sin(a));
+      }
+    };
+    const plain = new Path2D();
+    arms(plain);
+    const branched = new Path2D();
+    arms(branched);
+    for (let i = 0; i < 6; i++) {
+      const a = (i * TAU) / 6;
+      const x = Math.cos(a) * 0.55;
+      const y = Math.sin(a) * 0.55;
+      for (const side of [-1, 1]) {
+        const b = a + (side * TAU) / 6;
+        branched.moveTo(x, y);
+        branched.lineTo(x + Math.cos(b) * 0.32, y + Math.sin(b) * 0.32);
+      }
+    }
+    const hex = new Path2D();
+    arms(hex, 0.4);
+    for (let i = 0; i <= 6; i++) {
+      const a = (i * TAU) / 6;
+      hex[i ? 'lineTo' : 'moveTo'](Math.cos(a) * 0.4, Math.sin(a) * 0.4);
+    }
+
+    type Flake = {
+      x: number;
+      y: number;
+      r: number;
+      rot: number;
+      spin: number;
+      phase: number;
+      alpha: number;
+      accent: boolean;
+      path: Path2D;
+    };
+
+    let w = 0;
+    let h = 0;
+    let dpr = 1;
+    let line = '';
+    let accent = '';
+    let flakes: Flake[] = [];
+    let frame = 0;
+    let last = 0;
+    let on = true;
+    try {
+      on = localStorage.getItem('snow') !== 'off';
+    } catch {}
+
+    const make = (anywhere: boolean): Flake => {
+      const depth = Math.random(); // 0 is far: small, slow and faint
+      const r = 3 + depth * 9;
+      return {
+        x: Math.random() * w,
+        y: anywhere ? Math.random() * h : -r,
+        r,
+        rot: Math.random() * TAU,
+        spin: (Math.random() - 0.5) * 0.8,
+        phase: Math.random() * TAU,
+        alpha: 0.2 + depth * 0.4,
+        accent: Math.random() < 0.08,
+        path: r < 6 ? plain : Math.random() < 0.5 ? branched : hex,
+      };
+    };
+
+    function colors() {
+      const s = getComputedStyle(root);
+      line = `rgb(${s.getPropertyValue('--line')})`;
+      accent = s.getPropertyValue('--accent').trim();
+    }
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas!.width = w * dpr;
+      canvas!.height = h * dpr;
+      const count = Math.min(70, Math.round((w * h) / 22000));
+      while (flakes.length < count) flakes.push(make(true));
+      flakes.length = count;
+    }
+
+    function tick(t: number) {
+      const dt = Math.min((t - last) / 1000, 0.05);
+      last = t;
+      ctx!.setTransform(1, 0, 0, 1, 0, 0);
+      ctx!.clearRect(0, 0, canvas!.width, canvas!.height);
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        f.phase += dt;
+        f.rot += f.spin * dt;
+        f.y += (12 + f.r * 5) * dt;
+        f.x += (6 + Math.sin(f.phase) * (4 + f.r * 1.5)) * dt;
+        if (f.y > h + f.r) flakes[i] = make(false);
+        else if (f.x > w + f.r) f.x = -f.r;
+        ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx!.translate(f.x, f.y);
+        ctx!.rotate(f.rot);
+        ctx!.scale(f.r, f.r);
+        ctx!.lineWidth = 1 / f.r;
+        ctx!.globalAlpha = f.alpha;
+        ctx!.strokeStyle = f.accent ? accent : line;
+        ctx!.stroke(f.path);
+      }
+      frame = requestAnimationFrame(tick);
+    }
+
+    function run() {
+      cancelAnimationFrame(frame);
+      if (on && !document.hidden) {
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      } else if (!on) {
+        ctx!.setTransform(1, 0, 0, 1, 0, 0);
+        ctx!.clearRect(0, 0, canvas!.width, canvas!.height);
+      }
+    }
+
+    const toggles = document.querySelectorAll<HTMLButtonElement>('.snow-toggle');
+    function sync() {
+      const label = on ? 'Pause snow' : 'Start snow';
+      toggles.forEach((b) => {
+        b.hidden = false;
+        b.setAttribute('aria-pressed', String(on));
+        const text = b.querySelector('[data-snow-text]');
+        if (text) text.textContent = label;
+        else {
+          b.setAttribute('aria-label', label);
+          b.title = label;
+        }
+      });
+    }
+    toggles.forEach((b) =>
+      b.addEventListener('click', () => {
+        on = !on;
+        try {
+          localStorage.setItem('snow', on ? 'on' : 'off');
+        } catch {}
+        sync();
+        run();
+      }),
+    );
+
+    new MutationObserver(colors).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', colors);
+    window.addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', run);
+
+    colors();
+    resize();
+    sync();
+    run();
+  }
+</script>
+
+<style>
+  .snow {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  @media print {
+    .snow {
+      display: none;
+    }
+  }
+</style>

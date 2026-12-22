@@ -22,6 +22,12 @@ const isCurrent = (href: string) => href === '/log/' && path.startsWith('/log');
       ))
     }
     <a href={SITE.github} class="btn btn-outline-accent gh">GitHub ↗</a>
+    <!-- Shown by Snow.astro while the snow is in season. -->
+    <button type="button" class="snow-toggle snow-btn" hidden aria-pressed="true" aria-label="Pause snow" title="Pause snow">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9.5 4 12 6l2.5-2M9.5 20l2.5-2 2.5 2"></path>
+      </svg>
+    </button>
     <ThemeToggle />
   </nav>
 
@@ -43,6 +49,9 @@ const isCurrent = (href: string) => href === '/log/' && path.startsWith('/log');
           ))
         }
         <a href={SITE.github}><span class="num">↗</span>GitHub</a>
+        <button type="button" class="snow-toggle" hidden aria-pressed="true">
+          <span class="num">✱</span><span data-snow-text>Pause snow</span>
+        </button>
       </nav>
     </details>
   </div>
@@ -155,11 +164,46 @@ const isCurrent = (href: string) => href === '/log/' && path.startsWith('/log');
     letter-spacing: 0.1em;
     text-transform: uppercase;
   }
-  .menu-panel a {
+  .menu-panel a,
+  .menu-panel button {
     display: flex;
     gap: 14px;
     padding: 16px var(--gutter);
     border-top: 1px solid rgba(var(--line), var(--l-soft));
+  }
+  .menu-panel button {
+    border-width: 1px 0 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .menu-panel button:hover {
+    text-decoration: underline;
+  }
+  .snow-btn {
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .snow-btn:hover {
+    color: var(--accent);
+  }
+  .snow-btn[aria-pressed='false'] {
+    color: var(--muted);
+  }
+  .snow-toggle[hidden] {
+    display: none;
   }
   @media (max-width: 960px) {
     .nav-desktop {
